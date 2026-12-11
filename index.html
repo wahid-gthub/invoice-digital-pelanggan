@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Assalam Servis — POS & Smart Workshop System</title>
-  <link rel="icon" type="image/png" href="logo Service HP Assalam.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -564,7 +564,7 @@
       <span></span>
     </button>
     <div class="mobile-brand">
-      <img src="logo Service HP Assalam.png" alt="Logo Assalam Servis" class="mobile-logo" onerror="this.src='https://via.placeholder.com/40/1b6b3a/ffffff?text=AS'" />
+      <img src="logo.png" alt="Logo Assalam Servis" class="mobile-logo" onerror="this.src='https://via.placeholder.com/40/1b6b3a/ffffff?text=AS'" />
       <div>
         <strong>Assalam Servis</strong>
         <small>Klinik HP & Laptop</small>
@@ -582,7 +582,7 @@
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="brand-logo-wrap">
-          <img src="logo Service HP Assalam.png" alt="Logo Assalam Servis" class="brand-logo" onerror="this.src='https://via.placeholder.com/52/1b6b3a/ffffff?text=AS'" />
+          <img src="logo.png" alt="Logo Assalam Servis" class="brand-logo" onerror="this.src='https://via.placeholder.com/52/1b6b3a/ffffff?text=AS'" />
         </div>
         <div class="brand-text">
           <h1>Assalam Servis</h1>
@@ -984,7 +984,7 @@
             <div id="printableNota" class="official-nota-sheet">
               <div class="nota-kop">
                 <div class="kop-left">
-                  <img src="logo Service HP Assalam.png" alt="Logo" class="kop-logo" onerror="this.style.display='none'" />
+                  <img src="logo.png" alt="Logo" class="kop-logo" onerror="this.style.display='none'" />
                   <div>
                     <h2>ASSALAM SERVIS</h2>
                     <p>Jl. Veteran, No. 84, Umbulharjo, Yogyakarta</p>
@@ -1329,6 +1329,17 @@
     const DEFAULT_APPS_SCRIPT_URL = '';
     const SHOW_REVENUE_CARD = false;
 
+    const CUSTOM_TECH_ORDER = [
+      'BELUM ASSIGN',
+      'HANIF',
+      'ARI',
+      'SAIFUL',
+      'BAGAS',
+      'DANANG',
+      'SLAMET',
+      'IZZY'
+    ];
+
     let state = {
       spreadsheetId: localStorage.getItem('assalam_sheet_id') || DEFAULT_SPREADSHEET_ID,
       scriptUrl: localStorage.getItem('assalam_script_url') || DEFAULT_APPS_SCRIPT_URL,
@@ -1340,8 +1351,15 @@
       patternDots: []
     };
 
+    function normalizeTechName(rawName) {
+      const name = String(rawName || '').trim().toUpperCase();
+      if (!name) return 'BELUM ASSIGN';
+      if (name === 'IPUL') return 'SAIFUL';
+      return name;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       initScrollReveal();
       initNavigation();
       initNotaFormListeners();
@@ -1480,7 +1498,7 @@
         { status: 'PROSES', noNota: '7676', nama: 'BAPAK SIGIT', whatsapp: '82219826156', unit: 'PHONE', seri: 'OPPO RENO 3 4G', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'MADIN', csKeluar: '', teknisi: 'HANIF', keluhan: 'LCD', harga: '', kerusakan: '', perbaikan: '', sparepart: '', hasilQc: '', ketTeknisi: '', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '' },
         { status: 'DONE', noNota: '7677', nama: 'KAK TIARA', whatsapp: '82278513400', unit: 'PHONE', seri: 'OPPO RENO 6 4G', tanggalMasuk: '01/12/2026', tanggalKeluar: '02/12/2026', csMasuk: 'MADIN', csKeluar: 'MADIN', teknisi: 'ARI', keluhan: 'LCD + TOMBOL', harga: '350000', kerusakan: 'LCD', perbaikan: 'Ganti LCD + Tombol', sparepart: 'LCD', hasilQc: 'AMAN', ketTeknisi: '', ketCs: 'Sudah Diambil', ket: '', logMoving: '', statusKonfirmasi: 'Sudah Diambil Pelanggan', estimasiHarga: '350000' },
         { status: 'CANCEL', noNota: '6404', nama: 'Pak Karjiono', whatsapp: '87839459313', unit: 'PHONE', seri: 'GOOGLE PIXEL 6A', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SLAMET', keluhan: 'Tiba-tiba mati habis jatuh', harga: '', kerusakan: 'CPU / IC', perbaikan: '', sparepart: '', hasilQc: '', ketTeknisi: 'Biaya tidak disetujui', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Sudah Dihubungi WA', estimasiHarga: '' },
-        { status: 'KOMPLAIN', noNota: '6405', nama: 'Mba Adinda', whatsapp: '85728156391', unit: 'PHONE', seri: 'IPHONE 13 PRO', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SLAMET', keluhan: 'LCD getar, sekalian ganti kaca kamera', harga: '100000', kerusakan: 'LCD', perbaikan: 'Cek ulang fleksibel LCD', sparepart: 'LCD', hasilQc: '', ketTeknisi: '', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '100000' }
+        { status: 'KOMPLAIN', noNota: '6405', nama: 'Mba Adinda', whatsapp: '85728156391', unit: 'PHONE', seri: 'IPHONE 13 PRO', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SAIFUL', keluhan: 'LCD getar, sekalian ganti kaca kamera', harga: '100000', kerusakan: 'LCD', perbaikan: 'Cek ulang fleksibel LCD', sparepart: 'LCD', hasilQc: '', ketTeknisi: '', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '100000' }
       ];
       suggestNextNotaNumber();
     }
@@ -1574,7 +1592,7 @@
         ? filtered.map((r) => `
           <tr>
             <td><strong>#${r.noNota}</strong><br><small>${r.tanggalMasuk}</small></td>
-            <td><strong>${r.teknisi || '-'}</strong></td>
+            <td><strong>${normalizeTechName(r.teknisi)}</strong></td>
             <td><strong>${r.unit}</strong> — ${r.seri}</td>
             <td>${r.nama || '-'}</td>
             <td>${r.keluhan || '-'}</td>
@@ -1585,42 +1603,18 @@
     }
 
     function renderTechnicianDirectory() {
-      // URUTAN KUSTOM DAFTAR TEKNISI
-    const CUSTOM_TECH_ORDER = [
-      'BELUM ASSIGN',
-      'HANIF',
-      'ARI',
-      'SAIFUL',
-      'BAGAS',
-      'DANANG',
-      'SLAMET',
-      'IZZY'
-    ];
-
-    // Normalisasi nama teknisi (misal IPUL di sheet ditampilkan sebagai SAIFUL)
-    function normalizeTechName(rawName) {
-      const name = String(rawName || '').trim().toUpperCase();
-      if (!name) return 'BELUM ASSIGN';
-      if (name === 'IPUL') return 'SAIFUL';
-      return name;
-    }
-
-    function renderTechnicianDirectory() {
       const data = getFilteredRecordsByDate();
       const techMap = {};
 
-      // Inisialisasi jumlah 0 untuk semua teknisi dalam urutan wajib agar selalu tampil rapi
       CUSTOM_TECH_ORDER.forEach((name) => {
         techMap[name] = 0;
       });
 
-      // Hitung jumlah unit per teknisi
       data.forEach((r) => {
         const t = normalizeTechName(r.teknisi);
         techMap[t] = (techMap[t] || 0) + 1;
       });
 
-      // Gabungkan urutan wajib + teknisi tambahan lain (jika ada di bulan tertentu)
       const extraTechs = Object.keys(techMap)
         .filter((name) => !CUSTOM_TECH_ORDER.includes(name))
         .sort();
@@ -1781,7 +1775,7 @@
 
         btn.disabled = false;
         btn.innerHTML = '<i data-lucide="save"></i><span>Simpan ke Spreadsheet & Terbitkan Nota</span>';
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
       });
     }
 
@@ -1873,7 +1867,7 @@
       document.getElementById('fDeskripsiServis').value = r.perbaikan || r.keluhan;
       document.getElementById('fBiaya').value = String(r.harga || r.estimasiHarga || '').replace(/\D/g, '');
       document.getElementById('fCsPenerima').value = r.csMasuk;
-      document.getElementById('fTeknisiTujuan').value = r.teknisi;
+      document.getElementById('fTeknisiTujuan').value = normalizeTechName(r.teknisi);
       updateLivePreview();
       document.getElementById('notaSearchResults').classList.add('hidden');
       showToast(`Riwayat Nota #${r.noNota} dimuat ke preview!`);
@@ -1886,7 +1880,8 @@
       const q = (document.getElementById('movingSearchInput')?.value || '').toLowerCase();
 
       const rows = data.filter((r) => {
-        const matchTech = tech === 'ALL' || (r.teknisi || 'BELUM ASSIGN') === tech;
+        const displayTech = normalizeTechName(r.teknisi);
+        const matchTech = tech === 'ALL' || displayTech === tech;
         const matchStatus = status === 'ALL' || r.status === status;
         const matchQ = `${r.noNota} ${r.seri} ${r.nama} ${r.keluhan}`.toLowerCase().includes(q);
         return matchTech && matchStatus && matchQ;
@@ -1899,7 +1894,7 @@
             <td><strong style="color:var(--emerald)">#${r.noNota}</strong><br><small>${r.tanggalMasuk}</small></td>
             <td><strong>${r.seri || '-'}</strong><br><small>${r.unit} • ${r.nama || '-'}</small></td>
             <td>${r.keluhan || '-'}<br><small style="color:#64748b">${r.kerusakan || ''}</small></td>
-            <td><strong>${r.teknisi || '-'}</strong><br><small style="color:#64748b">${r.logMoving || ''}</small></td>
+            <td><strong>${normalizeTechName(r.teknisi)}</strong><br><small style="color:#64748b">${r.logMoving || ''}</small></td>
             <td><span class="status-badge st-${r.status}">${r.status}</span></td>
             <td class="text-right"><button class="btn-dark" onclick="openMovingModal('${r.noNota}')">Update / Moving</button></td>
           </tr>
@@ -1912,7 +1907,7 @@
       if (!r) return;
       document.getElementById('mvNotaId').value = r.noNota;
       document.getElementById('movingModalTitle').textContent = `Update & Moving — Nota #${r.noNota} (${r.seri})`;
-      document.getElementById('mvTeknisi').value = r.teknisi || '';
+      document.getElementById('mvTeknisi').value = normalizeTechName(r.teknisi) === 'BELUM ASSIGN' ? '' : normalizeTechName(r.teknisi);
       document.getElementById('mvStatus').value = r.status || 'PROSES';
       document.getElementById('mvKerusakan').value = r.kerusakan || '';
       document.getElementById('mvPerbaikan').value = r.perbaikan || '';
@@ -1956,7 +1951,7 @@
           <tr>
             <td><strong style="color:var(--emerald)">#${r.noNota}</strong><br><small>Masuk: ${r.tanggalMasuk}</small></td>
             <td><strong>${r.nama || '-'}</strong><br><small>${r.seri} • WA: ${r.whatsapp || '-'}</small></td>
-            <td><strong>Teknisi: ${r.teknisi || '-'}</strong><br><small>${r.perbaikan || r.keluhan || '-'}</small></td>
+            <td><strong>Teknisi: ${normalizeTechName(r.teknisi)}</strong><br><small>${r.perbaikan || r.keluhan || '-'}</small></td>
             <td>
               <span class="status-badge st-${r.status}">${r.status}</span>
               <div style="font-size:0.75rem;color:#64748b;margin-top:4px;">${r.statusKonfirmasi || 'Belum Dikonfirmasi'}</div>
