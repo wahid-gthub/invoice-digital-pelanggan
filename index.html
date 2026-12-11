@@ -1585,10 +1585,47 @@
     }
 
     function renderTechnicianDirectory() {
+      // URUTAN KUSTOM DAFTAR TEKNISI
+    const CUSTOM_TECH_ORDER = [
+      'BELUM ASSIGN',
+      'HANIF',
+      'ARI',
+      'SAIFUL',
+      'BAGAS',
+      'DANANG',
+      'SLAMET',
+      'IZZY'
+    ];
+
+    // Normalisasi nama teknisi (misal IPUL di sheet ditampilkan sebagai SAIFUL)
+    function normalizeTechName(rawName) {
+      const name = String(rawName || '').trim().toUpperCase();
+      if (!name) return 'BELUM ASSIGN';
+      if (name === 'IPUL') return 'SAIFUL';
+      return name;
+    }
+
+    function renderTechnicianDirectory() {
       const data = getFilteredRecordsByDate();
       const techMap = {};
-      data.forEach((r) => { const t = r.teknisi || 'BELUM ASSIGN'; techMap[t] = (techMap[t] || 0) + 1; });
-      const techNames = Object.keys(techMap).sort();
+
+      // Inisialisasi jumlah 0 untuk semua teknisi dalam urutan wajib agar selalu tampil rapi
+      CUSTOM_TECH_ORDER.forEach((name) => {
+        techMap[name] = 0;
+      });
+
+      // Hitung jumlah unit per teknisi
+      data.forEach((r) => {
+        const t = normalizeTechName(r.teknisi);
+        techMap[t] = (techMap[t] || 0) + 1;
+      });
+
+      // Gabungkan urutan wajib + teknisi tambahan lain (jika ada di bulan tertentu)
+      const extraTechs = Object.keys(techMap)
+        .filter((name) => !CUSTOM_TECH_ORDER.includes(name))
+        .sort();
+      const orderedTechNames = [...CUSTOM_TECH_ORDER, ...extraTechs];
+
       const dirContainer = document.getElementById('technicianDirectory');
       const movingFilter = document.getElementById('movingTechFilter');
 
@@ -1597,17 +1634,20 @@
           <div><strong>Semua Teknisi</strong><small style="display:block;font-size:0.74rem;">Tampilkan seluruh unit</small></div>
           <span class="tech-badge-count">${data.length}</span>
         </button>
-      ` + techNames.map((name) => `
+      ` + orderedTechNames.map((name) => `
         <button class="tech-item-btn ${state.selectedTech === name ? 'active' : ''}" onclick="selectTechnician('${name}')">
-          <div><strong>${name}</strong><small style="display:block;font-size:0.74rem;">Klik untuk breakdown status</small></div>
-          <span class="tech-badge-count">${techMap[name]}</span>
+          <div>
+            <strong>${name}</strong>
+            <small style="display:block;font-size:0.74rem;">${name === 'BELUM ASSIGN' ? 'Unit belum ditentukan teknisi' : 'Klik untuk breakdown status'}</small>
+          </div>
+          <span class="tech-badge-count">${techMap[name] || 0}</span>
         </button>
       `).join('');
 
       if (movingFilter) {
         const prev = movingFilter.value;
         movingFilter.innerHTML = `<option value="ALL">Semua Teknisi</option>` +
-          techNames.map((n) => `<option value="${n}" ${prev === n ? 'selected' : ''}>${n}</option>`).join('');
+          orderedTechNames.map((n) => `<option value="${n}" ${prev === n ? 'selected' : ''}>${n}</option>`).join('');
       }
     }
 
@@ -1620,10 +1660,14 @@
     function renderTechnicianBreakdown() {
       const data = getFilteredRecordsByDate();
       const query = (document.getElementById('dashTechSearch')?.value || '').toLowerCase();
-      const byTech = state.selectedTech === 'ALL' ? data : data.filter((r) => (r.teknisi || 'BELUM ASSIGN') === state.selectedTech);
+      const byTech = state.selectedTech === 'ALL'
+        ? data
+        : data.filter((r) => normalizeTechName(r.teknisi) === state.selectedTech);
 
       document.getElementById('selectedTechTitle').textContent =
-        state.selectedTech === 'ALL' ? 'Riwayat Pengerjaan — Semua Teknisi' : `Riwayat Pengerjaan — Teknisi ${state.selectedTech}`;
+        state.selectedTech === 'ALL'
+          ? 'Riwayat Pengerjaan — Semua Teknisi'
+          : `Riwayat Pengerjaan — ${state.selectedTech}`;
 
       document.getElementById('countAllTech').textContent = byTech.length;
       document.getElementById('countProsesTech').textContent = byTech.filter((r) => r.status === 'PROSES' || r.status === 'CEK').length;
@@ -1635,7 +1679,8 @@
         const matchStatus = state.selectedTechStatus === 'ALL' ||
           (state.selectedTechStatus === 'PROSES' && (r.status === 'PROSES' || r.status === 'CEK')) ||
           r.status === state.selectedTechStatus;
-        const text = `${r.noNota} ${r.unit} ${r.seri} ${r.nama} ${r.keluhan} ${r.teknisi}`.toLowerCase();
+        const displayTech = normalizeTechName(r.teknisi);
+        const text = `${r.noNota} ${r.unit} ${r.seri} ${r.nama} ${r.keluhan} ${displayTech}`.toLowerCase();
         return matchStatus && text.includes(query);
       });
 
@@ -1644,7 +1689,7 @@
         ? finalRows.map((r) => `
           <tr>
             <td><strong>#${r.noNota}</strong><br><small style="color:#64748b">${r.tanggalMasuk}</small></td>
-            <td><strong>${r.teknisi || '-'}</strong></td>
+            <td><strong>${normalizeTechName(r.teknisi)}</strong></td>
             <td><strong>${r.unit}</strong> • ${r.seri}<br><small style="color:#64748b">${r.nama || '-'}</small></td>
             <td>${r.keluhan || '-'}</td>
             <td><span class="status-badge st-${r.status}">${r.status}</span></td>
