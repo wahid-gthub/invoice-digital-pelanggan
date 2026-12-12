@@ -58,7 +58,7 @@
       transform: translateY(0) scale(1);
     }
 
-    /* MOBILE TOPBAR (HAMBURGER 3 GARIS) */
+    /* MOBILE TOPBAR */
     .mobile-header {
       display: none;
       position: sticky;
@@ -316,13 +316,140 @@
     }
     .btn-full { width: 100%; padding: 13px; margin-top: 14px; }
 
-    /* VIEWS & KPI CARDS */
+    /* VIEWS & ANALYTICS CHARTS (BAGIAN #1) */
     .page-view { display: none; animation: fadeSlideUp 0.45s var(--ease-luxury); }
     .page-view.active { display: block; }
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    .analytics-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .analytics-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fbfa 100%);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+    }
+    .analytics-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .analytics-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--emerald), #10b981, var(--gold-accent));
+    }
+    .analytics-card.laptop-accent::before {
+      background: linear-gradient(90deg, var(--blue), #6366f1, #0ea5e9);
+    }
+    .analytics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .analytics-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .analytics-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .laptop-accent .analytics-badge-icon {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .analytics-title-wrap h3 { font-size: 1.02rem; font-weight: 800; }
+    .analytics-title-wrap p { font-size: 0.76rem; color: var(--text-muted); }
+    .series-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      max-width: 210px;
+      cursor: pointer;
+    }
+    .chart-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+    .chart-bars-list { display: flex; flex-direction: column; gap: 13px; }
+    .chart-bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .chart-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .chart-bar-label { font-weight: 700; color: #1e293b; }
+    .chart-bar-stats { font-weight: 800; color: var(--emerald-dark); }
+    .laptop-accent .chart-bar-stats { color: var(--blue); }
+    .chart-track {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .chart-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d8a58, #10b981, #34d399);
+      box-shadow: 0 2px 10px rgba(13, 138, 88, 0.35);
+      transition: width 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .laptop-accent .chart-fill {
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6, #38bdf8);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.32);
+    }
+    .chart-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+      animation: shimmerSweep 2.4s infinite;
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* KPI CARDS */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -501,7 +628,56 @@
     .nota-totals-box div { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .nota-rules-list { padding-left: 16px; font-size: 0.67rem; line-height: 1.35; margin-bottom: 12px; }
     .nota-signatures { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 0.73rem; font-weight: 700; margin-top: 10px; }
-    .sig-space { height: 44px; border-bottom: 1px dashed #9ca3af; margin: 4px 10px 0; display: flex; align-items: flex-end; justify-content: center; font-weight: 600; }
+    .sig-space { height: 44px; border-bottom: 1px dashed #9ca3af; margin: 4px 10px 0; display: flex; align-items: flex-end; justify-content: center; font-weight: 700; color: #0f172a; font-size: 0.76rem; }
+
+    /* CEK NOTA TEKNISI PAGE (BAGIAN #2) */
+    .cek-nota-container { max-width: 920px; margin: 0 auto; }
+    .cek-nota-search-card {
+      margin-bottom: 20px;
+      border-left: 4px solid var(--emerald);
+    }
+    .cek-nota-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cek-nota-input-row input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .cek-nota-input-row input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      background: #fff;
+    }
+    .cek-nota-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nota-chip-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nota-chip-btn:hover {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
 
     /* MODALS & TOAST */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 2000; padding: 16px; }
@@ -536,6 +712,7 @@
 
     /* RESPONSIVE HP */
     @media (max-width: 1024px) {
+      .analytics-dual-grid,
       .technician-split-layout,
       .nota-workspace-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -548,8 +725,6 @@
         max-width: 100vw;
         overflow-x: hidden;
       }
-
-      /* Header Atas Full-Width & Terkunci Rapi */
       .mobile-header {
         display: flex;
         position: fixed;
@@ -589,16 +764,17 @@
       .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 1000; }
       .sidebar-overlay.active { display: block; }
 
-      /* Kontainer Utama & Card Mencegah Melebar Keluar Layar */
       .main-content {
         width: 100%;
         max-width: 100vw;
         padding: 14px 12px 28px;
         overflow-x: hidden;
       }
+      .analytics-dual-grid > *,
       .technician-split-layout > *,
       .nota-workspace-grid > *,
       .card,
+      .analytics-card,
       .kpi-card,
       .nota-preview-wrapper {
         min-width: 0;
@@ -607,7 +783,6 @@
         padding: 15px;
       }
 
-      /* Toolbar & Filter Atas */
       .top-toolbar {
         flex-direction: column;
         align-items: stretch;
@@ -622,9 +797,7 @@
         width: 100%;
         padding: 12px;
       }
-      .toolbar-controls .control-group:first-child {
-        grid-column: span 2;
-      }
+      .toolbar-controls .control-group:first-child { grid-column: span 2; }
       .toolbar-controls .control-group,
       .toolbar-controls .glass-input {
         width: 100%;
@@ -637,22 +810,25 @@
         padding: 10px;
       }
 
-      /* Banner Cari Riwayat Nota */
+      .series-select { max-width: 100%; width: 100%; }
+
       .search-nota-banner {
         flex-direction: column;
         align-items: stretch;
       }
-      .search-nota-box {
+      .search-nota-box,
+      .cek-nota-input-row {
         max-width: 100%;
         width: 100%;
         flex-direction: column;
       }
       .search-nota-box input,
-      .search-nota-box button {
+      .search-nota-box button,
+      .cek-nota-input-row input,
+      .cek-nota-input-row button {
         width: 100%;
       }
 
-      /* Form Input Nota & Pola Kunci Layar */
       .form-grid-2,
       .form-grid-3,
       .split-2 {
@@ -687,7 +863,6 @@
         font-size: 0.82rem;
       }
 
-      /* Live Preview Nota Resmi (Scrollable Rapi Tanpa Terpotong) */
       .preview-toolbar {
         flex-direction: column;
         align-items: stretch;
@@ -702,33 +877,27 @@
         -webkit-overflow-scrolling: touch;
       }
       .official-nota-sheet {
-        min-width: 560px; /* Menjaga bentuk nota resmi tetap utuh & bisa digeser kanan-kiri */
+        min-width: 560px;
       }
 
-      /* Tabel Riwayat Teknisi, Moving & Pengambilan */
       .table-responsive {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
       }
-      .modern-table {
-        min-width: 600px;
-      }
-      .min-w-300 {
-        min-width: 0;
-        width: 100%;
-      }
+      .modern-table { min-width: 600px; }
+      .min-w-300 { min-width: 0; width: 100%; }
     }
 
     @media print {
       body * { visibility: hidden; }
-      #printableNota, #printableNota * { visibility: visible; }
-      #printableNota { position: absolute; left: 0; top: 0; width: 100%; border: 1px solid #000; }
+      .print-active-sheet, .print-active-sheet * { visibility: visible; }
+      .print-active-sheet { position: absolute; left: 0; top: 0; width: 100%; border: 1px solid #000; }
     }
   </style>
 </head>
 <body>
-  <!-- MOBILE TOPBAR (HAMBURGER 3 GARIS) -->
+  <!-- MOBILE TOPBAR -->
   <header class="mobile-header">
     <button id="mobileMenuBtn" class="hamburger-btn" aria-label="Buka Menu">
       <span></span>
@@ -736,7 +905,7 @@
       <span></span>
     </button>
     <div class="mobile-brand">
-      <img src="logo Service HP Assalam.png" alt="Logo Assalam Servis" class="mobile-logo" onerror="this.src='https://via.placeholder.com/40/1b6b3a/ffffff?text=AS'" />
+      <img src="logo.png" alt="Logo Assalam Servis" class="mobile-logo" onerror="this.src='https://via.placeholder.com/40/1b6b3a/ffffff?text=AS'" />
       <div>
         <strong>Assalam Servis</strong>
         <small>Klinik HP & Laptop</small>
@@ -754,7 +923,7 @@
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="brand-logo-wrap">
-          <img src="logo Service HP Assalam.png" alt="Logo Assalam Servis" class="brand-logo" onerror="this.src='https://via.placeholder.com/52/1b6b3a/ffffff?text=AS'" />
+          <img src="logo.png" alt="Logo Assalam Servis" class="brand-logo" onerror="this.src='https://via.placeholder.com/52/1b6b3a/ffffff?text=AS'" />
         </div>
         <div class="brand-text">
           <h1>Assalam Servis</h1>
@@ -783,6 +952,11 @@
           <button class="nav-item" data-page="pengambilan">
             <i data-lucide="package-check"></i>
             <span>Pengambilan & Komplain</span>
+          </button>
+          <!-- BAGIAN #2: FITUR CEK NOTA DI BAWAH PENGAMBILAN & KOMPLAIN -->
+          <button class="nav-item" data-page="ceknota">
+            <i data-lucide="file-search"></i>
+            <span>Cek Nota</span>
           </button>
         </nav>
       </div>
@@ -837,6 +1011,46 @@
 
       <!-- HALAMAN 1: DASHBOARD -->
       <section id="page-dashboard" class="page-view active">
+        <!-- BAGIAN #1: DIAGRAM ANALISIS KERUSAKAN HP & LAPTOP TERPISAH DI ATAS KPI -->
+        <div class="analytics-dual-grid reveal-on-scroll">
+          <!-- DIAGRAM KHUSUS HP -->
+          <div class="analytics-card">
+            <div class="analytics-header">
+              <div class="analytics-title-wrap">
+                <div class="analytics-badge-icon"><i data-lucide="smartphone"></i></div>
+                <div>
+                  <h3>Analisis Kerusakan HP</h3>
+                  <p>Persentase diagnosa berdasarkan unit HP masuk</p>
+                </div>
+              </div>
+              <select id="hpSeriesSelect" class="series-select">
+                <option value="ALL">Semua Seri HP</option>
+              </select>
+            </div>
+            <div class="chart-summary-pill" id="hpChartSummary">Total Unit HP: 0 Unit</div>
+            <div id="hpDamageChart" class="chart-bars-list"></div>
+          </div>
+
+          <!-- DIAGRAM KHUSUS LAPTOP -->
+          <div class="analytics-card laptop-accent">
+            <div class="analytics-header">
+              <div class="analytics-title-wrap">
+                <div class="analytics-badge-icon"><i data-lucide="laptop"></i></div>
+                <div>
+                  <h3>Analisis Kerusakan Laptop</h3>
+                  <p>Persentase diagnosa berdasarkan unit Laptop masuk</p>
+                </div>
+              </div>
+              <select id="laptopSeriesSelect" class="series-select">
+                <option value="ALL">Semua Seri Laptop</option>
+              </select>
+            </div>
+            <div class="chart-summary-pill" id="laptopChartSummary">Total Unit Laptop: 0 Unit</div>
+            <div id="laptopDamageChart" class="chart-bars-list"></div>
+          </div>
+        </div>
+
+        <!-- KARTU STATUS (POSISI DI BAWAH DIAGRAM ANALISIS) -->
         <div class="kpi-grid">
           <div id="kpiOmsetCard" class="kpi-card kpi-emerald hidden-feature reveal-on-scroll">
             <div class="kpi-top">
@@ -1147,7 +1361,7 @@
           <div class="nota-preview-wrapper reveal-on-scroll">
             <div class="preview-toolbar">
               <span>LIVE PREVIEW NOTA RESMI ASSALAM SERVIS</span>
-              <button type="button" class="btn-dark" onclick="printNota()">
+              <button type="button" class="btn-dark" onclick="printNota('printableNota')">
                 <i data-lucide="printer"></i>
                 <span>Cetak / Simpan PDF Nota</span>
               </button>
@@ -1156,7 +1370,7 @@
             <div id="printableNota" class="official-nota-sheet">
               <div class="nota-kop">
                 <div class="kop-left">
-                  <img src="logo Service HP Assalam.png" alt="Logo" class="kop-logo" onerror="this.style.display='none'" />
+                  <img src="logo.png" alt="Logo" class="kop-logo" onerror="this.style.display='none'" />
                   <div>
                     <h2>ASSALAM SERVIS</h2>
                     <p>Jl. Veteran, No. 84, Umbulharjo, Yogyakarta</p>
@@ -1258,11 +1472,12 @@
                 <li>Dengan menerima dan menandatangani NOTA ini, konsumen setuju dengan syarat dan ketentuan yang berlaku.</li>
               </ol>
 
+              <!-- BAGIAN #3: NAMA PELANGGAN OTOMATIS MASUK KE KOLOM TTD PELANGGAN -->
               <div class="nota-signatures">
                 <div><span>CS Penerimaan</span><div class="sig-space" id="pvCsSign"></div></div>
                 <div><span>Teknisi</span><div class="sig-space" id="pvTeknisiSign"></div></div>
                 <div><span>CS Penyerahan</span><div class="sig-space"></div></div>
-                <div><span>Pelanggan</span><div class="sig-space"></div></div>
+                <div><span>Pelanggan</span><div class="sig-space" id="pvPelangganSign"></div></div>
               </div>
             </div>
           </div>
@@ -1338,6 +1553,155 @@
               </thead>
               <tbody id="pickupTableBody"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 5 (BAGIAN #2): FITUR CEK NOTA UNTUK TEKNISI -->
+      <section id="page-ceknota" class="page-view">
+        <div class="cek-nota-container">
+          <div class="card cek-nota-search-card reveal-on-scroll">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="analytics-badge-icon"><i data-lucide="file-search"></i></div>
+              <div>
+                <h3 style="font-size:1.1rem;font-weight:800;">Cek Nota Keseluruhan (Teknisi & CS)</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);">Masukkan Kode Nota / Nomor Nota yang sudah terdata untuk menampilkan lembar nota utuh di bawah.</p>
+              </div>
+            </div>
+
+            <div class="cek-nota-input-row">
+              <input type="text" id="techCheckNotaInput" placeholder="Ketik Kode Nota / Nomor Nota (contoh: 7704)..." />
+              <button type="button" class="btn-primary" onclick="executeTechCekNota()">
+                <i data-lucide="search"></i>
+                <span>Tampilkan Nota</span>
+              </button>
+            </div>
+
+            <div id="techRecentNotaChips" class="cek-nota-suggestions"></div>
+          </div>
+
+          <!-- LIVE PREVIEW NOTA UTUH DI BAWAH KOLOM PENCARIAN -->
+          <div class="nota-preview-wrapper reveal-on-scroll">
+            <div class="preview-toolbar">
+              <span id="cekNotaStatusLabel">LIVE PREVIEW NOTA UTUH ASSALAM SERVIS</span>
+              <button type="button" class="btn-dark" onclick="printNota('cekPrintableNota')">
+                <i data-lucide="printer"></i>
+                <span>Cetak / Simpan PDF Nota</span>
+              </button>
+            </div>
+
+            <div id="cekPrintableNota" class="official-nota-sheet">
+              <div class="nota-kop">
+                <div class="kop-left">
+                  <img src="logo.png" alt="Logo" class="kop-logo" onerror="this.style.display='none'" />
+                  <div>
+                    <h2>ASSALAM SERVIS</h2>
+                    <p>Jl. Veteran, No. 84, Umbulharjo, Yogyakarta</p>
+                    <p><strong>WA: 0877-3932-0384 / 0858-6424-5922</strong></p>
+                  </div>
+                </div>
+                <div class="kop-right">
+                  <span class="nota-badge-label">No. Nota :</span>
+                  <div class="nota-number-display" id="ckNoNota">-</div>
+                </div>
+              </div>
+
+              <table class="nota-meta-table">
+                <tr>
+                  <td width="16%">Nama</td>
+                  <td width="34%">: <strong id="ckNama">-</strong></td>
+                  <td width="20%">Tanggal Masuk</td>
+                  <td width="30%">: <span id="ckTglMasuk">-</span> &nbsp; Jam: <span id="ckJamMasuk">-</span></td>
+                </tr>
+                <tr>
+                  <td>No. HP</td>
+                  <td>: <strong id="ckWhatsapp">-</strong></td>
+                  <td>Proses Servis</td>
+                  <td>: <strong id="ckProses">-</strong></td>
+                </tr>
+                <tr>
+                  <td>Alamat</td>
+                  <td>: <span id="ckAlamat">-</span></td>
+                  <td>Kategori</td>
+                  <td>: <strong id="ckKategori">SERVIS</strong></td>
+                </tr>
+                <tr>
+                  <td>Merk / Tipe</td>
+                  <td colspan="3">: <strong id="ckUnitSeri">-</strong></td>
+                </tr>
+              </table>
+
+              <div class="nota-section-bar">KELENGKAPAN PERANGKAT MASUK</div>
+              <div class="nota-kelengkapan-grid">
+                <div class="kelengkapan-text">
+                  <p><strong>Item Terlampir:</strong> <span id="ckKelengkapan">-</span></p>
+                  <p><strong>Note Tombol:</strong> <span id="ckTombol">-</span></p>
+                </div>
+                <div class="security-box">
+                  <div><strong>PIN:</strong> <span id="ckPin">-</span></div>
+                  <div><strong>POLA:</strong> <span id="ckPola">-</span></div>
+                </div>
+              </div>
+
+              <div class="nota-section-bar">DIAGNOSA KONDISI FISIK & KERUSAKAN</div>
+              <div class="nota-diagnosa-meta">
+                <span>Keadaan Masuk: <strong id="ckKeadaan">-</strong></span>
+                <span>Kondisi Fisik: <strong id="ckFisik">-</strong></span>
+              </div>
+              <table class="nota-box-table">
+                <tr>
+                  <td width="26%" class="bg-soft"><strong>Keluhan / Keterangan Dari Pelanggan</strong></td>
+                  <td id="ckKeluhan">-</td>
+                </tr>
+                <tr>
+                  <td class="bg-soft"><strong>Solusi / Catatan Dari Teknisi</strong></td>
+                  <td id="ckSolusiAwal">-</td>
+                </tr>
+              </table>
+
+              <div class="nota-section-bar">RINCIAN BIAYA & GARANSI RESMI SERVIS</div>
+              <div class="nota-billing-grid">
+                <table class="nota-items-table">
+                  <thead>
+                    <tr>
+                      <th>DESKRIPSI SERVIS</th>
+                      <th>BIAYA</th>
+                      <th>MASA GARANSI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td id="ckDeskripsi">-</td>
+                      <td id="ckBiaya">Rp 0</td>
+                      <td id="ckGaransi">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="nota-totals-box">
+                  <div><span>TOTAL BIAYA :</span> <strong id="ckTotalBiaya">Rp 0</strong></div>
+                  <div><span>UANG MUKA / DP :</span> <strong id="ckDp">Rp 0</strong></div>
+                  <div><span>SISA PELUNASAN :</span> <strong id="ckSisa">Rp 0</strong></div>
+                  <div class="mt-1"><span>Status Unit :</span> <strong id="ckStatus">-</strong></div>
+                </div>
+              </div>
+
+              <div class="nota-section-bar">ATURAN GARANSI AS-SALAM SERVIS</div>
+              <ol class="nota-rules-list">
+                <li>Pengambilan Perangkat wajib menyertakan Lembar Nota Resmi asli sebagai bukti kepemilikan unit yang sah.</li>
+                <li>Pihak Assalam TIDAK BERTANGGUNG JAWAB atas unit yang tidak diambil LEBIH DARI 1 BULAN sejak dihubungi selesai servis.</li>
+                <li>Perangkat yang telah jadi di servis dan tidak diambil / tidak ada keterangan setelah H+3 dihubungi, maka garansi akan dihitung sejak tanggal dihubungi.</li>
+                <li>Garansi HANYA berlaku untuk sparepart / komponen rusak yang diganti dan tidak termasuk kerusakan tertulis di atas.</li>
+                <li>GARANSI DINYATAKAN BATAL / GUGUR JIKA: LCD/Touchscreen perangkat pecah, retak, bergaris, tertekan, terkena air/cairan atau cacat fisik, segel perangkat rusak/terbuka, perangkat dibongkar atau diservis pihak lain, terjatuh/terbentur, bodi tertekuk/melengkung, terdapat korosi/korsleting, atau kerusakan perangkat akibat kelalaian dan penggunaan yang tidak sesuai.</li>
+                <li>Dengan menerima dan menandatangani NOTA ini, konsumen setuju dengan syarat dan ketentuan yang berlaku.</li>
+              </ol>
+
+              <div class="nota-signatures">
+                <div><span>CS Penerimaan</span><div class="sig-space" id="ckCsSign"></div></div>
+                <div><span>Teknisi</span><div class="sig-space" id="ckTeknisiSign"></div></div>
+                <div><span>CS Penyerahan</span><div class="sig-space" id="ckCsOutSign"></div></div>
+                <div><span>Pelanggan</span><div class="sig-space" id="ckPelangganSign"></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1567,10 +1931,11 @@
       overlay?.addEventListener('click', () => toggleSidebar(false));
 
       const titles = {
-        dashboard: ['Dashboard Operasional Servis', 'Pantau performa harian teknisi, status unit, dan antrean servis real-time.'],
+        dashboard: ['Dashboard Operasional Servis', 'Pantau analisis kerusakan HP & Laptop, performa teknisi, dan status unit real-time.'],
         nota: ['Meja Customer Service & Cetak Nota', 'Input penerimaan unit, kelengkapan, pola kunci, dan cetak nota resmi Assalam Servis.'],
         teknisi: ['Workbench Teknisi & Riwayat Moving', 'Kelola pengerjaan teknisi, diagnosa kerusakan, dan perpindahan unit antar teknisi.'],
-        pengambilan: ['Kasir, Pengambilan Unit & Pelacakan Komplain', 'Konfirmasi WA pelanggan, pelunasan biaya akhir, dan penanganan komplain.']
+        pengambilan: ['Kasir, Pengambilan Unit & Pelacakan Komplain', 'Konfirmasi WA pelanggan, pelunasan biaya akhir, dan penanganan komplain.'],
+        ceknota: ['Cek Nota Keseluruhan (Teknisi)', 'Cari nomor nota yang sudah terdata untuk melihat rincian lengkap lembar nota pelanggan.']
       };
 
       document.querySelectorAll('.nav-item').forEach((btn) => {
@@ -1666,11 +2031,12 @@
 
     function loadSampleDataFromSheet() {
       state.records = [
-        { status: 'PROSES', noNota: '7704', nama: 'Mas Jihad', whatsapp: '082265362949', unit: 'LAPTOP', seri: 'MacBook Pro 2019', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'WAHID', csKeluar: '', teknisi: 'IZZY', keluhan: 'Stuck Bluescreen, Touchbar mati', harga: '300000', kerusakan: 'MacOS / Software', perbaikan: 'Install Ulang', sparepart: '-', hasilQc: '', ketTeknisi: 'Data MacOS hilang', ketCs: 'Kota Gede', ket: 'Charger/Adaptor', logMoving: 'Masuk CS', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '300000' },
-        { status: 'PROSES', noNota: '7676', nama: 'BAPAK SIGIT', whatsapp: '82219826156', unit: 'PHONE', seri: 'OPPO RENO 3 4G', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'MADIN', csKeluar: '', teknisi: 'HANIF', keluhan: 'LCD', harga: '', kerusakan: '', perbaikan: '', sparepart: '', hasilQc: '', ketTeknisi: '', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '' },
-        { status: 'DONE', noNota: '7677', nama: 'KAK TIARA', whatsapp: '82278513400', unit: 'PHONE', seri: 'OPPO RENO 6 4G', tanggalMasuk: '01/12/2026', tanggalKeluar: '02/12/2026', csMasuk: 'MADIN', csKeluar: 'MADIN', teknisi: 'ARI', keluhan: 'LCD + TOMBOL', harga: '350000', kerusakan: 'LCD', perbaikan: 'Ganti LCD + Tombol', sparepart: 'LCD', hasilQc: 'AMAN', ketTeknisi: '', ketCs: 'Sudah Diambil', ket: '', logMoving: '', statusKonfirmasi: 'Sudah Diambil Pelanggan', estimasiHarga: '350000' },
-        { status: 'CANCEL', noNota: '6404', nama: 'Pak Karjiono', whatsapp: '87839459313', unit: 'PHONE', seri: 'GOOGLE PIXEL 6A', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SLAMET', keluhan: 'Tiba-tiba mati habis jatuh', harga: '', kerusakan: 'CPU / IC', perbaikan: '', sparepart: '', hasilQc: '', ketTeknisi: 'Biaya tidak disetujui', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Sudah Dihubungi WA', estimasiHarga: '' },
-        { status: 'KOMPLAIN', noNota: '6405', nama: 'Mba Adinda', whatsapp: '85728156391', unit: 'PHONE', seri: 'IPHONE 13 PRO', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SAIFUL', keluhan: 'LCD getar, sekalian ganti kaca kamera', harga: '100000', kerusakan: 'LCD', perbaikan: 'Cek ulang fleksibel LCD', sparepart: 'LCD', hasilQc: '', ketTeknisi: '', ketCs: '', ket: '', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '100000' }
+        { status: 'PROSES', noNota: '7704', nama: 'Mas Jihad', whatsapp: '082265362949', unit: 'LAPTOP', seri: 'MacBook Pro 2019', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'WAHID', csKeluar: '', teknisi: 'IZZY', keluhan: 'Stuck Bluescreen, Touchbar mati', harga: '300000', kerusakan: 'Software / OS', perbaikan: 'Install Ulang', sparepart: '-', hasilQc: '', ketTeknisi: 'Data MacOS hilang', ketCs: 'Kota Gede', ket: 'Nyala | Lecet | Charger/Adaptor | Proses: Ditinggal | PIN: 1234 | Pola: 1-2-5-8', logMoving: 'Masuk CS', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '300000' },
+        { status: 'PROSES', noNota: '7676', nama: 'BAPAK SIGIT', whatsapp: '082219826156', unit: 'PHONE', seri: 'OPPO RENO 3 4G', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'MADIN', csKeluar: '', teknisi: 'HANIF', keluhan: 'LCD pecah bergaris', harga: '', kerusakan: 'LCD', perbaikan: 'Ganti LCD', sparepart: 'LCD', hasilQc: '', ketTeknisi: '', ketCs: '', ket: 'Nyala | Lecet | Case / Casing | Proses: Ditinggal', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '450000' },
+        { status: 'DONE', noNota: '7677', nama: 'KAK TIARA', whatsapp: '082278513400', unit: 'PHONE', seri: 'OPPO RENO 6 4G', tanggalMasuk: '01/12/2026', tanggalKeluar: '02/12/2026', csMasuk: 'MADIN', csKeluar: 'MADIN', teknisi: 'ARI', keluhan: 'LCD + TOMBOL', harga: '350000', kerusakan: 'LCD', perbaikan: 'Ganti LCD + Tombol', sparepart: 'LCD', hasilQc: 'AMAN', ketTeknisi: '', ketCs: 'Sudah Diambil', ket: 'Nyala | Mulus Total | SIM Card 1', logMoving: '', statusKonfirmasi: 'Sudah Diambil Pelanggan', estimasiHarga: '350000' },
+        { status: 'CANCEL', noNota: '6404', nama: 'Pak Karjiono', whatsapp: '087839459313', unit: 'PHONE', seri: 'GOOGLE PIXEL 6A', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SLAMET', keluhan: 'Tiba-tiba mati habis jatuh', harga: '', kerusakan: 'IC / Mesin', perbaikan: '', sparepart: '', hasilQc: '', ketTeknisi: 'Biaya tidak disetujui', ketCs: '', ket: 'Mati | Dent / Penyok', logMoving: '', statusKonfirmasi: 'Sudah Dihubungi WA', estimasiHarga: '' },
+        { status: 'KOMPLAIN', noNota: '6405', nama: 'Mba Adinda', whatsapp: '085728156391', unit: 'PHONE', seri: 'IPHONE 13 PRO', tanggalMasuk: '01/12/2026', tanggalKeluar: '', csMasuk: 'QOULAN', csKeluar: '', teknisi: 'SAIFUL', keluhan: 'LCD getar, sekalian ganti kaca kamera', harga: '100000', kerusakan: 'LCD', perbaikan: 'Cek ulang fleksibel LCD', sparepart: 'LCD', hasilQc: '', ketTeknisi: '', ketCs: '', ket: 'Nyala | Lecet Pemakaian', logMoving: '', statusKonfirmasi: 'Belum Dikonfirmasi', estimasiHarga: '100000' },
+        { status: 'DONE', noNota: '7710', nama: 'Rizky Pratama', whatsapp: '081392817263', unit: 'LAPTOP', seri: 'ASUS ROG STRIX G15', tanggalMasuk: '02/12/2026', tanggalKeluar: '03/12/2026', csMasuk: 'WAHID', csKeluar: 'WAHID', teknisi: 'IZZY', keluhan: 'Layar laptop blank hitam & overheat', harga: '850000', kerusakan: 'LCD / Layar', perbaikan: 'Ganti LCD 144Hz + Repasta', sparepart: 'LCD Laptop', hasilQc: 'AMAN', ketTeknisi: '', ketCs: 'Lunas QRIS', ket: 'Nyala | Charger / Adaptor', logMoving: '', statusKonfirmasi: 'Sudah Diambil Pelanggan', estimasiHarga: '850000' }
       ];
       suggestNextNotaNumber();
     }
@@ -1711,6 +2077,9 @@
         document.getElementById('dateEnd').value = '';
         renderAllViews();
       });
+      document.getElementById('hpSeriesSelect')?.addEventListener('change', () => renderDamageChart('HP'));
+      document.getElementById('laptopSeriesSelect')?.addEventListener('change', () => renderDamageChart('LAPTOP'));
+
       document.querySelectorAll('.pill-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
@@ -1724,14 +2093,148 @@
       document.getElementById('movingStatusFilter')?.addEventListener('change', renderMovingTable);
       document.getElementById('movingSearchInput')?.addEventListener('input', renderMovingTable);
       document.getElementById('pickupSearchInput')?.addEventListener('input', renderPickupTable);
+      document.getElementById('techCheckNotaInput')?.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') executeTechCekNota();
+      });
     }
 
     function renderAllViews() {
+      populateSeriesDropdowns();
+      renderDamageChart('HP');
+      renderDamageChart('LAPTOP');
       renderDashboardKpis();
       renderTechnicianDirectory();
       renderTechnicianBreakdown();
       renderMovingTable();
       renderPickupTable();
+      renderCekNotaQuickChips();
+    }
+
+    /* =====================================================================
+       BAGIAN #1: ANALISIS PERSENTASE KERUSAKAN TERPISAH (HP & LAPTOP)
+    ===================================================================== */
+    function isLaptopRecord(r) {
+      const u = String(r.unit || '').toUpperCase();
+      return u.includes('LAPTOP') || u.includes('MACBOOK') || u.includes('NOTEBOOK');
+    }
+
+    function populateSeriesDropdowns() {
+      const data = getFilteredRecordsByDate();
+      const hpSeries = new Set();
+      const laptopSeries = new Set();
+
+      data.forEach((r) => {
+        const s = String(r.seri || '').trim().toUpperCase();
+        if (!s) return;
+        if (isLaptopRecord(r)) laptopSeries.add(s);
+        else if (String(r.unit || '').toUpperCase() === 'PHONE' || !isLaptopRecord(r)) hpSeries.add(s);
+      });
+
+      const hpSelect = document.getElementById('hpSeriesSelect');
+      const laptopSelect = document.getElementById('laptopSeriesSelect');
+
+      if (hpSelect) {
+        const prevHp = hpSelect.value;
+        hpSelect.innerHTML = `<option value="ALL">Semua Seri HP (${hpSeries.size} Tipe)</option>` +
+          Array.from(hpSeries).sort().map((s) => `<option value="${s}" ${prevHp === s ? 'selected' : ''}>${s}</option>`).join('');
+      }
+
+      if (laptopSelect) {
+        const prevLap = laptopSelect.value;
+        laptopSelect.innerHTML = `<option value="ALL">Semua Seri Laptop (${laptopSeries.size} Tipe)</option>` +
+          Array.from(laptopSeries).sort().map((s) => `<option value="${s}" ${prevLap === s ? 'selected' : ''}>${s}</option>`).join('');
+      }
+    }
+
+    function classifyDamageCategory(record, isLaptop) {
+      const text = `${record.kerusakan || ''} ${record.keluhan || ''}`.toUpperCase();
+      if (!text.trim()) return 'Belum Didiagnosa';
+
+      if (text.includes('LCD') || text.includes('LAYAR') || text.includes('TOUCH') || text.includes('BLANK') || text.includes('GARIS') || text.includes('PECAH')) {
+        return isLaptop ? 'LCD / Layar Laptop' : 'LCD / Touchscreen';
+      }
+      if (text.includes('BATERAI') || text.includes('BATRE') || text.includes('KEMBUNG') || text.includes('DROP')) {
+        return 'Baterai';
+      }
+      if (text.includes('CHARGER') || text.includes('CAS') || text.includes('KONEKTOR') || text.includes('PORT') || text.includes('USB')) {
+        return 'Konektor Cas / Port';
+      }
+      if (text.includes('IC') || text.includes('CPU') || text.includes('MATI') || text.includes('MATOT') || text.includes('MESIN') || text.includes('SHORT') || text.includes('AIR')) {
+        return isLaptop ? 'Mainboard / IC Power' : 'IC / Mesin / Mati Total';
+      }
+      if (text.includes('SOFTWARE') || text.includes('INSTALL') || text.includes('OS') || text.includes('WINDOWS') || text.includes('MACOS') || text.includes('BOOTLOOP') || text.includes('BLUESCREEN') || text.includes('POLA') || text.includes('AKUN')) {
+        return isLaptop ? 'Install Ulang / OS / Bluescreen' : 'Software / Bootloop / Akun';
+      }
+      if (isLaptop && (text.includes('KEYBOARD') || text.includes('ENGSEL') || text.includes('OVERHEAT') || text.includes('FAN') || text.includes('SSD'))) {
+        return 'Keyboard / Engsel / Thermal';
+      }
+      if (!isLaptop && (text.includes('KAMERA') || text.includes('SPEAKER') || text.includes('MIC') || text.includes('TOMBOL') || text.includes('SINYAL'))) {
+        return 'Kamera / Audio / Tombol';
+      }
+      return 'Kerusakan Lainnya';
+    }
+
+    function renderDamageChart(deviceType) {
+      const isLaptop = deviceType === 'LAPTOP';
+      const data = getFilteredRecordsByDate();
+      const selectedSeries = document.getElementById(isLaptop ? 'laptopSeriesSelect' : 'hpSeriesSelect')?.value || 'ALL';
+      const container = document.getElementById(isLaptop ? 'laptopDamageChart' : 'hpDamageChart');
+      const summaryEl = document.getElementById(isLaptop ? 'laptopChartSummary' : 'hpChartSummary');
+      if (!container) return;
+
+      const filteredUnits = data.filter((r) => {
+        const matchDevice = isLaptop ? isLaptopRecord(r) : !isLaptopRecord(r);
+        if (!matchDevice) return false;
+        if (selectedSeries === 'ALL') return true;
+        return String(r.seri || '').trim().toUpperCase() === selectedSeries;
+      });
+
+      const totalUnits = filteredUnits.length;
+      if (summaryEl) {
+        summaryEl.textContent = selectedSeries === 'ALL'
+          ? `Total ${isLaptop ? 'Laptop' : 'HP'} Masuk: ${totalUnits} Unit`
+          : `${selectedSeries}: ${totalUnits} Unit Masuk`;
+      }
+
+      if (totalUnits === 0) {
+        container.innerHTML = `<div style="padding:18px;text-align:center;color:#64748b;font-size:0.82rem;background:#f8fafc;border-radius:12px;">Belum ada data unit ${isLaptop ? 'Laptop' : 'HP'} pada filter ini.</div>`;
+        return;
+      }
+
+      const counts = {};
+      filteredUnits.forEach((r) => {
+        const cat = classifyDamageCategory(r, isLaptop);
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+
+      const sortedCategories = Object.entries(counts)
+        .map(([label, count]) => ({
+          label,
+          count,
+          percent: Math.round((count / totalUnits) * 1000) / 10
+        }))
+        .sort((a, b) => b.count - a.count);
+
+      container.innerHTML = sortedCategories.map((item) => `
+        <div class="chart-bar-row">
+          <div class="chart-bar-meta">
+            <span class="chart-bar-label">${item.label}</span>
+            <span class="chart-bar-stats">${item.percent}% (${item.count}/${totalUnits} unit)</span>
+          </div>
+          <div class="chart-track">
+            <div class="chart-fill" data-target-width="${item.percent}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Trigger animasi halus bertahap setelah DOM dirender
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          container.querySelectorAll('.chart-fill').forEach((bar) => {
+            bar.style.width = bar.dataset.targetWidth;
+          });
+        }, 60);
+      });
     }
 
     function renderDashboardKpis() {
@@ -1778,18 +2281,13 @@
       const data = getFilteredRecordsByDate();
       const techMap = {};
 
-      CUSTOM_TECH_ORDER.forEach((name) => {
-        techMap[name] = 0;
-      });
-
+      CUSTOM_TECH_ORDER.forEach((name) => { techMap[name] = 0; });
       data.forEach((r) => {
         const t = normalizeTechName(r.teknisi);
         techMap[t] = (techMap[t] || 0) + 1;
       });
 
-      const extraTechs = Object.keys(techMap)
-        .filter((name) => !CUSTOM_TECH_ORDER.includes(name))
-        .sort();
+      const extraTechs = Object.keys(techMap).filter((name) => !CUSTOM_TECH_ORDER.includes(name)).sort();
       const orderedTechNames = [...CUSTOM_TECH_ORDER, ...extraTechs];
 
       const dirContainer = document.getElementById('technicianDirectory');
@@ -1924,6 +2422,7 @@
           catatanTeknisi: `${document.getElementById('fSolusiAwal').value.trim()} (Garansi: ${document.getElementById('fGaransi').value || '-'})`,
           pembayaranInfo: `DP: ${dp} | Metode: ${metode} | Alamat: ${document.getElementById('fAlamat').value || '-'}`,
           kelengkapanInfo: `${kelengkapan.join(', ')} | Proses: ${proses} | PIN: ${document.getElementById('fPin').value || '-'} | Pola: ${state.patternDots.join('-') || '-'}`,
+          ket: `${keadaan} | ${fisik} | ${kelengkapan.join(', ')} | Proses: ${proses} | PIN: ${document.getElementById('fPin').value || '-'} | Pola: ${state.patternDots.join('-') || '-'}`,
           estimasiHarga: biaya ? String(biaya) : '',
           hargaFinal: ''
         };
@@ -1969,11 +2468,12 @@
       const sisa = Math.max(0, biaya - dp);
       const fisik = Array.from(document.querySelectorAll('.fisik-cb:checked')).map((c) => c.value).join(', ') || '-';
       const kelengkapan = Array.from(document.querySelectorAll('.kelengkapan-cb:checked')).map((c) => c.value).join(', ') || 'Unit Saja';
+      const namaPelanggan = document.getElementById('fNama')?.value || '';
 
       document.getElementById('pvNoNota').textContent = document.getElementById('fNoNota')?.value || '-';
       document.getElementById('pvTglMasuk').textContent = document.getElementById('fTglMasuk')?.value || '-';
       document.getElementById('pvJamMasuk').textContent = document.getElementById('fJamMasuk')?.value || '-';
-      document.getElementById('pvNama').textContent = document.getElementById('fNama')?.value || '-';
+      document.getElementById('pvNama').textContent = namaPelanggan || '-';
       document.getElementById('pvWhatsapp').textContent = document.getElementById('fWhatsapp')?.value || '-';
       document.getElementById('pvAlamat').textContent = document.getElementById('fAlamat')?.value || '-';
       document.getElementById('pvUnitSeri').textContent = `${document.getElementById('fUnit')?.value || 'PHONE'} — ${document.getElementById('fSeri')?.value || '-'}`;
@@ -1995,6 +2495,9 @@
       document.getElementById('pvMetode').textContent = document.getElementById('fMetodeBayar')?.value || '-';
       document.getElementById('pvCsSign').textContent = document.getElementById('fCsPenerima')?.value || '';
       document.getElementById('pvTeknisiSign').textContent = document.getElementById('fTeknisiTujuan')?.value || '';
+
+      // BAGIAN #3: OTOMATIS ISI NAMA TTD PELANGGAN
+      document.getElementById('pvPelangganSign').textContent = namaPelanggan;
     }
 
     function resetNotaForm() {
@@ -2005,7 +2508,11 @@
       updateLivePreview();
     }
 
-    function printNota() { window.print(); }
+    function printNota(targetId = 'printableNota') {
+      document.querySelectorAll('.official-nota-sheet').forEach((el) => el.classList.remove('print-active-sheet'));
+      document.getElementById(targetId)?.classList.add('print-active-sheet');
+      window.print();
+    }
 
     function searchNotaHistory() {
       const q = document.getElementById('notaHistorySearch').value.trim().toLowerCase();
@@ -2043,6 +2550,87 @@
       updateLivePreview();
       document.getElementById('notaSearchResults').classList.add('hidden');
       showToast(`Riwayat Nota #${r.noNota} dimuat ke preview!`);
+    }
+
+    /* =====================================================================
+       BAGIAN #2: LOGIKA HALAMAN CEK NOTA TEKNISI
+    ===================================================================== */
+    function renderCekNotaQuickChips() {
+      const container = document.getElementById('techRecentNotaChips');
+      if (!container) return;
+      const recent = state.records.slice(0, 8);
+      container.innerHTML = recent.length
+        ? `<span style="font-size:0.75rem;color:#64748b;align-self:center;font-weight:600;">Nota Terbaru:</span>` +
+          recent.map((r) => `<button type="button" class="nota-chip-btn" onclick="selectCekNota('${r.noNota}')">#${r.noNota} • ${r.seri || r.nama}</button>`).join('')
+        : '';
+      if (recent.length > 0 && document.getElementById('ckNoNota')?.textContent === '-') {
+        populateCekNotaSheet(recent[0]);
+      }
+    }
+
+    function selectCekNota(noNota) {
+      const input = document.getElementById('techCheckNotaInput');
+      if (input) input.value = noNota;
+      executeTechCekNota();
+    }
+
+    function executeTechCekNota() {
+      const query = (document.getElementById('techCheckNotaInput')?.value || '').trim().toUpperCase();
+      if (!query) return showToast('Masukkan Kode / Nomor Nota terlebih dahulu.');
+
+      const found = state.records.find((r) => String(r.noNota || '').trim().toUpperCase() === query) ||
+                    state.records.find((r) => String(r.noNota || '').toUpperCase().includes(query));
+
+      if (!found) {
+        document.getElementById('cekNotaStatusLabel').textContent = `NOTA #${query} TIDAK DITEMUKAN DI TAB ${state.activeSheet}`;
+        showToast(`Nomor Nota #${query} tidak ditemukan.`);
+        return;
+      }
+
+      populateCekNotaSheet(found);
+      showToast(`Menampilkan rincian lengkap Nota #${found.noNota}`);
+    }
+
+    function populateCekNotaSheet(r) {
+      const biaya = Number(String(r.harga || r.estimasiHarga || 0).replace(/\D/g, '')) || 0;
+      const rawKet = String(r.ket || '');
+      const pinMatch = rawKet.match(/PIN:\s*([^|]+)/i);
+      const polaMatch = rawKet.match(/Pola:\s*([^|]+)/i);
+      const prosesMatch = rawKet.match(/Proses:\s*([^|]+)/i);
+
+      document.getElementById('cekNotaStatusLabel').textContent = `DETAIL NOTA #${r.noNota} — STATUS: ${r.status}`;
+      document.getElementById('ckNoNota').textContent = r.noNota || '-';
+      document.getElementById('ckNama').textContent = r.nama || '-';
+      document.getElementById('ckTglMasuk').textContent = r.tanggalMasuk || '-';
+      document.getElementById('ckJamMasuk').textContent = r.jamMasuk || '-';
+      document.getElementById('ckWhatsapp').textContent = r.whatsapp || '-';
+      document.getElementById('ckProses').textContent = prosesMatch ? prosesMatch[1].trim() : 'Ditinggal';
+      document.getElementById('ckAlamat').textContent = r.ketCs || '-';
+      document.getElementById('ckKategori').textContent = r.status === 'KOMPLAIN' ? 'KOMPLAIN' : 'SERVIS';
+      document.getElementById('ckUnitSeri').textContent = `${r.unit || 'PHONE'} — ${r.seri || '-'}`;
+
+      document.getElementById('ckKelengkapan').textContent = rawKet || 'Sesuai catatan penerimaan';
+      document.getElementById('ckTombol').textContent = 'Normal';
+      document.getElementById('ckPin').textContent = pinMatch ? pinMatch[1].trim() : '-';
+      document.getElementById('ckPola').textContent = polaMatch ? polaMatch[1].trim() : '-';
+
+      document.getElementById('ckKeadaan').textContent = rawKet.toLowerCase().includes('mati') ? 'Mati' : 'Nyala';
+      document.getElementById('ckFisik').textContent = rawKet.toLowerCase().includes('mulus') ? 'Mulus Total' : 'Lecet Pemakaian';
+      document.getElementById('ckKeluhan').textContent = r.keluhan || '-';
+      document.getElementById('ckSolusiAwal').textContent = [r.kerusakan, r.perbaikan, r.ketTeknisi].filter(Boolean).join(' • ') || '-';
+
+      document.getElementById('ckDeskripsi').textContent = r.perbaikan || r.keluhan || '-';
+      document.getElementById('ckBiaya').textContent = formatRupiah(biaya);
+      document.getElementById('ckGaransi').textContent = '-';
+      document.getElementById('ckTotalBiaya').textContent = formatRupiah(biaya);
+      document.getElementById('ckDp').textContent = 'Rp 0';
+      document.getElementById('ckSisa').textContent = formatRupiah(biaya);
+      document.getElementById('ckStatus').textContent = r.status || '-';
+
+      document.getElementById('ckCsSign').textContent = r.csMasuk || '';
+      document.getElementById('ckTeknisiSign').textContent = normalizeTechName(r.teknisi) === 'BELUM ASSIGN' ? '' : normalizeTechName(r.teknisi);
+      document.getElementById('ckCsOutSign').textContent = r.csKeluar || '';
+      document.getElementById('ckPelangganSign').textContent = r.nama || '';
     }
 
     function renderMovingTable() {
