@@ -543,8 +543,22 @@
     }
     .search-bar-inline input { border: none; background: transparent; width: 100%; font-family: inherit; font-size: 0.86rem; outline: none; }
 
-    /* TABLES */
+    /* TABLES & SCROLABLE WORK PANEL */
+    /* TABLES & SCROLLABLE WORK PANEL */
     .table-responsive { overflow-x: auto; }
+    .tech-work-panel .table-responsive {
+      max-height: 540px;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+    }
+    .tech-work-panel .modern-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #f8fafc;
+      box-shadow: 0 1px 0 var(--border-light);
+    }
     .modern-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     .modern-table th {
       text-align: left;
@@ -2477,7 +2491,8 @@
       document.getElementById('pvWhatsapp').textContent = document.getElementById('fWhatsapp')?.value || '-';
       document.getElementById('pvAlamat').textContent = document.getElementById('fAlamat')?.value || '-';
       document.getElementById('pvUnitSeri').textContent = `${document.getElementById('fUnit')?.value || 'PHONE'} — ${document.getElementById('fSeri')?.value || '-'}`;
-      document.getElementById('pvProses').textContent = document.querySelector('input[name="fProses"]:checked')?.value || 'Ditinggal';
+      doconst prosesVal = document.querySelector('input[name="fProses"]:checked')?.value || 'Ditinggal';
+applyProsesServisStyle(document.getElementById('pvProses'), prosesVal);
       document.getElementById('pvKategori').textContent = document.querySelector('input[name="fKategori"]:checked')?.value || 'SERVIS';
       document.getElementById('pvKelengkapan').textContent = kelengkapan;
       document.getElementById('pvTombol').textContent = document.getElementById('fTombolNote')?.value || 'Normal';
