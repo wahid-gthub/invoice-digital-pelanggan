@@ -2391,8 +2391,8 @@
     ];
 
     let state = {
-      spreadsheetId: localStorage.getItem('https://docs.google.com/spreadsheets/d/1wPhlgwM0CFTQz3LoWWk44Y6gGNWgAC2CP7ekC2YDNbo/edit?gid=0#gid=0') || DEFAULT_SPREADSHEET_ID,
-      scriptUrl: (localStorage.getItem('https://script.google.com/macros/s/AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti/exec') || '').trim() || DEFAULT_APPS_SCRIPT_URL,
+      spreadsheetId: localStorage.getItem('assalam_script_url') || DEFAULT_SPREADSHEET_ID,
+      scriptUrl: (localStorage.getItem('assalam_script_url') || '').trim() || https://script.google.com/macros/s/AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti/exec,
       showOmset: localStorage.getItem('assalam_show_omset') === 'true',
       sheets: ['OKTOBER', 'NOVEMBER', 'DESEMBER'],
       activeSheet: 'DESEMBER',
