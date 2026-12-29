@@ -1240,7 +1240,7 @@
           </div>
         </div>
 
-        <!-- KARTU 2: PANEL ADMIN (PENGGANTI SHEET PROGRES SERVICE) -->
+        <!-- KARTU 2: PANEL ADMIN -->
         <div class="connection-card admin-conn" id="adminSidebarCard" onclick="toggleAdminSubmenu()">
           <div class="admin-card-trigger">
             <div class="status-dot amber-dot"></div>
@@ -1977,10 +1977,9 @@
         </div>
       </section>
 
-      <!-- HALAMAN 6: QUALITY CONTROL (CENTANG ✔️ / SILANG ❌ + FORMAT WA) -->
+      <!-- HALAMAN 6: QUALITY CONTROL -->
       <section id="page-qc" class="page-view">
         <div class="qc-workspace">
-          <!-- DATA UNIT & EKSEKUSI -->
           <div class="card qc-header-card reveal-item">
             <div class="qc-compact-top">
               <div>
@@ -2036,7 +2035,6 @@
             </div>
           </div>
 
-          <!-- CHECKLIST QC DENGAN TOMBOL ✔️ (LOLOS) DAN ❌ (TIDAK LOLOS) -->
           <div class="qc-board-panel reveal-item">
             <div class="qc-panel-top">
               <div>
@@ -2051,7 +2049,6 @@
 
             <div id="qcChecklistContainer" class="qc-checklist-grid"></div>
 
-            <!-- INPUT TAMBAH ITEM DINAMIS -->
             <div class="qc-add-item-bar">
               <input type="text" id="qcNewItemInput" placeholder="Tambah item QC baru (contoh: Kamera Macro, Face ID)..." onkeyup="if(event.key==='Enter') addCustomQcItem()" />
               <button type="button" class="btn-dark" onclick="addCustomQcItem()">
@@ -2060,13 +2057,11 @@
               </button>
             </div>
 
-            <!-- CATATAN TEKNISI (NB) -->
             <div class="field mt-2" style="padding-top:14px;border-top:1px solid var(--border-light);">
               <label style="color:#0f172a;font-size:0.8rem;">NB / Catatan untuk Teknisi & Pelanggan (Muncul di bagian bawah laporan WA)</label>
               <textarea id="qcCatatanKhusus" rows="3" placeholder="Contoh: DATA INTERNAL SUDAH HAMPIR PENUH, WAJIB MELAKUKAN HAPUS2 YANG TIDAK PENTING..." oninput="updateQcWaPreview()">DATA INTERNAL SUDAH HAMPIR PENUH, WAJIB MELAKUKAN HAPUS2 YANG TIDAK PENTING BAIK APLIKASI MAUPUN DATA2 MENTAH(contoh foto,video,dokumen dan lain2 yg bisa dihapus) karna jika tidak maka akan ada efek yg dimana mempengaruhi kinerja SISTEM, LEMOT dan fatalnya bisa berimbas ke IC MEMORI UFS/INTERNAL yg menyebabkan MATI TOTAL</textarea>
             </div>
 
-            <!-- LIVE PREVIEW WHATSAPP -->
             <div class="mt-2">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                 <span style="font-size:0.76rem;font-weight:800;color:var(--emerald-dark);letter-spacing:0.04em;">PREVIEW LAPORAN WHATSAPP (SIAP COPY & TEMPEL)</span>
@@ -2074,7 +2069,6 @@
               <pre id="qcWaPreviewBox" class="qc-wa-preview-box"></pre>
             </div>
 
-            <!-- TOMBOL AKSI -->
             <div class="qc-footer-actions">
               <button type="button" class="btn-primary" style="flex:1;" onclick="copyQcSummaryToClipboard()">
                 <i data-lucide="copy"></i>
@@ -2087,7 +2081,6 @@
             </div>
           </div>
 
-          <!-- RIWAYAT HASIL QC TERSIMPAN -->
           <div class="card reveal-item">
             <div class="card-header wrap-header">
               <div>
@@ -2399,15 +2392,15 @@
 
     let state = {
       spreadsheetId: localStorage.getItem('assalam_sheet_id') || DEFAULT_SPREADSHEET_ID,
-      scriptUrl: localStorage.getItem('assalam_script_url') || https://script.google.com/macros/s/AKfycbwbz2RatBWNYIO-vJxbxN-PL9W1DojQdtn8yND0a2lJMMuVK38siFlSKFoavcQbAv4D/exec,
+      scriptUrl: (localStorage.getItem('assalam_script_url') || '').trim() || DEFAULT_APPS_SCRIPT_URL,
       showOmset: localStorage.getItem('assalam_show_omset') === 'true',
       sheets: ['OKTOBER', 'NOVEMBER', 'DESEMBER'],
       activeSheet: 'DESEMBER',
       records: [],
       techList: JSON.parse(localStorage.getItem('assalam_tech_list') || 'null') || [...DEFAULT_TECH_LIST],
       qcItems: JSON.parse(localStorage.getItem('assalam_qc_items_v2') || 'null') || [...DEFAULT_QC_ITEMS],
-      qcStatusMap: {}, // { itemName: 'pass' | 'fail' | '' }
-      qcNoteMap: {},   // { itemName: 'catatan khusus' }
+      qcStatusMap: {},
+      qcNoteMap: {},
       qcRecords: JSON.parse(localStorage.getItem('assalam_qc_records') || 'null') || [],
       selectedTech: 'ALL',
       selectedTechStatus: 'ALL',
@@ -2492,9 +2485,6 @@
       if (target === 'admin-code') loadCurrentAppCode();
     }
 
-    /* =========================================================
-       ADMIN SIDEBAR SUBMENU & TOOLS
-       ========================================================= */
     function toggleAdminSubmenu() {
       const submenu = document.getElementById('adminSubmenu');
       const chevron = document.getElementById('adminChevronIcon');
@@ -2618,9 +2608,6 @@
       showToast('File index.html berhasil diunduh!');
     }
 
-    /* =========================================================
-       KONEKSI SPREADSHEET UTAMA
-       ========================================================= */
     function openMainConfigModal() {
       document.getElementById('cfgSheetUrl').value = state.spreadsheetId
         ? `https://docs.google.com/spreadsheets/d/${state.spreadsheetId}/edit`
@@ -2675,9 +2662,11 @@
     async function syncData() {
       const requestedSheet = state.activeSheet;
       const connSheetName = document.getElementById('connSheetName');
+      const connDot = document.getElementById('connDot');
 
       if (!state.scriptUrl) {
         connSheetName.textContent = `Mode Demo (ID: ${state.spreadsheetId.slice(0, 10)}...)`;
+        if (connDot) connDot.style.background = '#f59e0b';
         loadSampleDataFromSheet();
         renderAllViews();
         return;
@@ -2685,22 +2674,33 @@
 
       try {
         connSheetName.textContent = 'Menyinkronkan...';
-        const url = `${state.scriptUrl}?action=getData&spreadsheetId=${encodeURIComponent(state.spreadsheetId)}&sheetName=${encodeURIComponent(requestedSheet)}`;
-        const res = await fetch(url);
-        const json = await res.json();
+        const url = `${state.scriptUrl}?action=getData&spreadsheetId=${encodeURIComponent(state.spreadsheetId)}&sheetName=${encodeURIComponent(requestedSheet)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const rawText = await res.text();
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch {
+          throw new Error('Respons bukan JSON (cek akses Web App harus Anyone)');
+        }
+
         if (json.status === 'success') {
           state.sheets = json.sheets || state.sheets;
           state.activeSheet = json.activeSheet || requestedSheet;
           state.records = json.data || [];
-          connSheetName.textContent = `${json.spreadsheetTitle} (${state.activeSheet})`;
+          connSheetName.textContent = `${json.spreadsheetTitle || 'Spreadsheet'} (${state.activeSheet})`;
+          if (connDot) connDot.style.background = '#22c55e';
           renderAllViews();
           suggestNextNotaNumber();
           showToast('Data berhasil disinkronkan dari Google Sheets!');
         } else {
-          throw new Error(json.message);
+          throw new Error(json.message || 'Gagal mengambil data');
         }
       } catch (err) {
-        connSheetName.textContent = 'Gagal koneksi (Cek URL Script)';
+        connSheetName.textContent = 'Gagal koneksi (Cek URL / Tab Sheet)';
+        if (connDot) connDot.style.background = '#ef4444';
         showToast('Gagal memuat Sheets: ' + err.message);
       }
     }
@@ -3271,9 +3271,6 @@
       }
     }
 
-    /* =========================================================
-       MODUL QUALITY CONTROL (✔️ LOLOS / ❌ TIDAK LOLOS + WA COPY)
-       ========================================================= */
     function initQcModule() {
       const tglInput = document.getElementById('qcTanggalJam');
       if (tglInput && !tglInput.value) {
@@ -3516,9 +3513,6 @@
       fallbackCopyText(rec.waText);
     }
 
-    /* =========================================================
-       WORKBENCH TEKNISI & KASIR
-       ========================================================= */
     function renderMovingTable() {
       const data = getFilteredRecordsByDate();
       const tech = document.getElementById('movingTechFilter')?.value || 'ALL';
