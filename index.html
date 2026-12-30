@@ -29,113 +29,7 @@
       --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
       --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
     }
-/* ===== RESPONSIF HP (MOBILE) ===== */
-@media (max-width: 768px) {
-  body {
-    overflow-x: hidden;
-  }
 
-  /* Tampilkan bar atas mobile & sembunyikan sidebar ke luar layar */
-  .mobile-topbar {
-    display: flex !important;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    padding: 12px 16px;
-    background: #06281e;
-    color: #fff;
-  }
-
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: -100%;
-    height: 100vh;
-    width: 260px;
-    z-index: 50;
-    transition: left 0.25s ease;
-    overflow-y: auto;
-  }
-
-  .sidebar.open {
-    left: 0;
-  }
-
-  .sidebar-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 45;
-  }
-
-  .sidebar-backdrop.show {
-    display: block;
-  }
-
-  /* Area konten utama */
-  .main-content {
-    margin-left: 0 !important;
-    padding: 14px !important;
-    width: 100% !important;
-  }
-
-  /* Header Dashboard + Filter Bulan & Tanggal */
-  #dashMonthFilter,
-  #dashDateFrom,
-  #dashDateTo {
-    width: 100%;
-    min-height: 42px;
-    font-size: 14px;
-  }
-
-  /* Kartu Analisis HP/Laptop & KPI menjadi 1 kolom */
-  .analysis-grid,
-  .kpi-grid,
-  .form-grid,
-  .nota-layout {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
-  }
-
-  /* Tabel bisa digeser kanan-kiri tanpa memotong layar */
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  table {
-    min-width: 680px;
-    font-size: 13px;
-  }
-
-  /* Preview Nota agar pas di lebar layar HP */
-  #printableNota,
-  #cekPrintableNota {
-    width: 100% !important;
-    padding: 14px !important;
-    font-size: 12px !important;
-  }
-
-  /* Modal lebih lega & bisa di-scroll */
-  .modal-card {
-    width: calc(100% - 24px) !important;
-    max-height: 90vh;
-    overflow-y: auto;
-    margin: 12px;
-  }
-
-  /* Cegah auto-zoom di iOS/Android saat klik input */
-  input,
-  select,
-  textarea {
-    font-size: 16px !important;
-  }
-}
-    
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -422,6 +316,15 @@
     }
     .hamburger-btn span { height: 2px; width: 100%; background: #fff; border-radius: 2px; }
     .btn-sync-mini { background: var(--emerald); color: #fff; border: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+    }
+    .sidebar-backdrop.show { display: block; }
 
     /* MAIN CONTENT */
     .main-content {
@@ -910,18 +813,94 @@
     }
 
     @media (max-width: 768px) {
-      .mobile-header { display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 950; }
-      .app-shell { display: block; padding-top: 64px; }
-      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-105%); width: 285px; z-index: 1050; }
+      .mobile-header {
+        display: flex !important;
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 950;
+      }
+      .app-shell {
+        display: block;
+        padding-top: 64px;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        width: 285px;
+        max-width: 85vw;
+        height: 100vh;
+        transform: translateX(-105%);
+        transition: transform 0.28s var(--ease-luxury);
+        z-index: 1050;
+        overflow-y: auto;
+      }
       .sidebar.open { transform: translateX(0); }
       .close-sidebar-btn { display: grid; place-items: center; }
-      .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 1000; }
-      .sidebar-overlay.active { display: block; }
-      .main-content { padding: 14px 12px 32px; }
-      .qc-compact-grid, .form-grid-2, .form-grid-3, .split-2 { grid-template-columns: minmax(0, 1fr); }
-      .qc-field-full, .qc-field-2 { grid-column: span 1; }
+
+      .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 1000;
+      }
+      .sidebar-backdrop.show { display: block; }
+
+      .main-content {
+        padding: 14px 12px 32px !important;
+        width: 100% !important;
+      }
+
+      /* Filter Bulan & Tanggal di Dashboard tersusun rapi */
+      .dashboard-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+      #dashMonthFilter,
+      #dashDateFrom,
+      #dashDateTo,
+      .dashboard-filter-bar button {
+        width: 100%;
+        min-height: 42px;
+      }
+
+      /* Semua grid menjadi 1 kolom di HP */
+      .analytics-dual-grid,
+      .kpi-grid,
+      .technician-split-layout,
+      .nota-workspace-grid,
+      .admin-grid,
+      .qc-compact-grid,
+      .form-grid-2,
+      .form-grid-3,
+      .split-2 {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+      }
+      .qc-field-full, .qc-field-2 { grid-column: span 1 !important; }
+
+      /* Tabel bisa di-scroll ke samping tanpa memotong layar */
+      .table-responsive,
+      .table-scroll-box,
+      .page-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .modern-table { min-width: 640px; }
+
+      /* Preview Nota & Modal pas di layar HP */
       .nota-preview-wrapper { overflow-x: auto; }
-      .official-nota-sheet { min-width: 560px; }
+      .official-nota-sheet { min-width: 540px; padding: 14px; }
+      .modal-box {
+        width: calc(100% - 20px) !important;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      /* Cegah auto-zoom saat klik input di HP */
+      input, select, textarea { font-size: 16px !important; }
     }
 
     @media print {
@@ -2098,16 +2077,29 @@
       syncData();
     });
 
-    function initNavigation() {
+    function toggleMobileSidebar(forceState) {
       const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      const toggleSidebar = (open) => {
-        sidebar.classList.toggle('open', open);
-        overlay.classList.toggle('active', open);
-      };
-      document.getElementById('mobileMenuBtn')?.addEventListener('click', () => toggleSidebar(true));
-      document.getElementById('closeSidebarBtn')?.addEventListener('click', () => toggleSidebar(false));
-      overlay?.addEventListener('click', () => toggleSidebar(false));
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar || !backdrop) return;
+      const shouldOpen = typeof forceState === 'boolean'
+        ? forceState
+        : !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', shouldOpen);
+      backdrop.classList.toggle('show', shouldOpen);
+    }
+
+    function toggleAdminSubmenu() {
+      const submenu = document.getElementById('adminSubmenu');
+      const chevron = document.getElementById('adminChevronIcon');
+      if (!submenu) return;
+      const isHidden = submenu.classList.toggle('hidden');
+      if (chevron) chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function initNavigation() {
+      document.getElementById('mobileMenuBtn')?.addEventListener('click', () => toggleMobileSidebar(true));
+      document.getElementById('closeSidebarBtn')?.addEventListener('click', () => toggleMobileSidebar(false));
+      document.getElementById('sidebarBackdrop')?.addEventListener('click', () => toggleMobileSidebar(false));
 
       const titles = {
         dashboard: ['Dashboard Operasional Servis', 'Pantau analisis kerusakan HP & Laptop, performa teknisi, dan status unit real-time.'],
@@ -2122,9 +2114,8 @@
 
       document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const target = btn.dataset.page;
-          switchPage(target, titles);
-          toggleSidebar(false);
+          switchPage(btn.dataset.page, titles);
+          toggleMobileSidebar(false);
         });
       });
       window.appPageTitles = titles;
@@ -2148,22 +2139,9 @@
       if (target === 'admin-code') loadCurrentAppCode();
     }
 
-    function toggleMobileSidebar(forceState) {
-  const sidebar = document.querySelector('.sidebar');
-  const backdrop = document.getElementById('sidebarBackdrop');
-  if (!sidebar || !backdrop) return;
-  const shouldOpen = typeof forceState === 'boolean'
-    ? forceState
-    : !sidebar.classList.contains('open');
-  sidebar.classList.toggle('open', shouldOpen);
-  backdrop.classList.toggle('show', shouldOpen);
-}
-    }
-
     function openAdminPage(pageKey) {
       switchPage(pageKey);
-      document.getElementById('sidebar')?.classList.remove('open');
-      document.getElementById('sidebarOverlay')?.classList.remove('active');
+      toggleMobileSidebar(false);
     }
 
     function parseSheetDateToISO(raw) {
@@ -2926,257 +2904,3 @@
   </script>
 </body>
 </html>
-
-
-2. Kode Backend: Code.gs (Untuk Google Apps Script)
-
-Salin seluruh blok di bawah ini ke Extensions → Apps Script pada Google Spreadsheet kamu, lalu Deploy → Manage deployments → Edit → Version: New version → Deploy (Execute as: Me, Who has access: Anyone).
-
-/**
- * ============================================================
- * ASSALAM SERVIS — BACKEND GOOGLE APPS SCRIPT (Code.gs)
- * Disesuaikan dengan struktur asli:
- * - Baris 1: Merged / Kosong (Judul / F)
- * - Baris 2: Header (STATUS | NO NOTA | NAMA | ... | KELUAHAN | ... | KET)
- * - Baris 3+: Baris pemisah tanggal merged & baris data pelanggan
- * ============================================================
- */
-
-const DEFAULT_SPREADSHEET_ID = '1wPhlgwM0CFTQz3LoWWk44Y6gGNWgAC2CP7ekC2YDNbo';
-const DEFAULT_SHEET_GID = 1218984356;
-
-const EXPECTED_HEADERS = [
-  'STATUS', 'NO NOTA', 'NAMA', 'WHATSAPP', 'UNIT', 'SERI',
-  'TANGGAL MASUK', 'TANGGAL KELUAR', 'CS MASUK', 'CS KELUAR',
-  'TEKNISI', 'KELUAHAN', 'HARGA', 'KERUSAKAN', 'PERBAIKAN',
-  'SPAREPART', 'HASIL QC', 'KET TEKNISI', 'KET CS', 'KET'
-];
-
-function getTargetSpreadsheet(spreadsheetId) {
-  const id = (spreadsheetId || DEFAULT_SPREADSHEET_ID).toString().trim();
-  return SpreadsheetApp.openById(id);
-}
-
-function getOrCreateSheet(ss, sheetName) {
-  const targetName = (sheetName || '').toString().trim();
-  if (targetName) {
-    const byName = ss.getSheetByName(targetName);
-    if (byName) return byName;
-  }
-  const sheets = ss.getSheets();
-  const byGid = sheets.find((s) => s.getSheetId() === DEFAULT_SHEET_GID);
-  if (byGid) return byGid;
-  return sheets.length > 0 ? sheets[0] : ss.insertSheet(targetName || 'DESEMBER');
-}
-
-function jsonResponse(payload) {
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function normalizeHeader(h) {
-  return String(h || '').trim().toUpperCase().replace(/\s+/g, ' ');
-}
-
-function findColumnIndex(headers, exactCandidates, includesCandidates) {
-  for (let i = 0; i < headers.length; i++) {
-    if (exactCandidates.indexOf(headers[i]) !== -1) return i;
-  }
-  for (let i = 0; i < headers.length; i++) {
-    for (let k = 0; k < includesCandidates.length; k++) {
-      if (headers[i].indexOf(includesCandidates[k]) !== -1) return i;
-    }
-  }
-  return -1;
-}
-
-function findHeaderRowIndex(values) {
-  const maxScan = Math.min(values.length, 10);
-  for (let r = 0; r < maxScan; r++) {
-    const rowNorm = values[r].map(normalizeHeader);
-    const hasStatus = rowNorm.indexOf('STATUS') !== -1;
-    const hasNota = rowNorm.indexOf('NO NOTA') !== -1 || rowNorm.indexOf('NO. NOTA') !== -1;
-    if (hasStatus && hasNota) return r;
-  }
-  return 0;
-}
-
-function buildColumnMap(headers) {
-  return {
-    status: findColumnIndex(headers, ['STATUS'], ['STATUS']),
-    noNota: findColumnIndex(headers, ['NO NOTA', 'NO. NOTA', 'NOTA'], ['NO NOTA', 'NO. NOTA', 'NOTA']),
-    nama: findColumnIndex(headers, ['NAMA', 'NAMA PELANGGAN'], ['NAMA']),
-    whatsapp: findColumnIndex(headers, ['WHATSAPP', 'NO HP', 'NO. HP', 'HP'], ['WHATSAPP', 'NO HP']),
-    unit: findColumnIndex(headers, ['UNIT', 'JENIS', 'PERANGKAT'], ['UNIT', 'JENIS']),
-    seri: findColumnIndex(headers, ['SERI', 'MERK', 'TIPE'], ['SERI', 'MERK', 'TIPE']),
-    tanggalMasuk: findColumnIndex(headers, ['TANGGAL MASUK', 'TGL MASUK'], ['TANGGAL MASUK', 'TGL MASUK']),
-    tanggalKeluar: findColumnIndex(headers, ['TGL KELUAR', 'TANGGAL KELUAR'], ['TANGGAL KELUAR', 'TGL KELUAR']),
-    csMasuk: findColumnIndex(headers, ['CS MASUK', 'CS PENERIMA'], ['CS MASUK']),
-    csKeluar: findColumnIndex(headers, ['CS KELUAR', 'CS PENYERAHAN'], ['CS KELUAR']),
-    teknisi: findColumnIndex(headers, ['TEKNISI'], ['TEKNISI']),
-    keluhan: findColumnIndex(headers, ['KELUAHAN', 'KELUHAN'], ['KELUAH', 'KELUH']),
-    harga: findColumnIndex(headers, ['HARGA', 'HARGA FINAL', 'BIAYA'], ['HARGA']),
-    kerusakan: findColumnIndex(headers, ['KERUSAKAN', 'DIAGNOSA'], ['KERUSAKAN', 'DIAGNOSA']),
-    perbaikan: findColumnIndex(headers, ['PERBAIKAN', 'TINDAKAN'], ['PERBAIKAN', 'TINDAKAN']),
-    sparepart: findColumnIndex(headers, ['SPAREPART'], ['SPAREPART']),
-    hasilQc: findColumnIndex(headers, ['HASIL QC', 'QC'], ['HASIL QC']),
-    ketTeknisi: findColumnIndex(headers, ['KET TEKNISI', 'CATATAN TEKNISI'], ['KET TEKNISI']),
-    ketCs: findColumnIndex(headers, ['KET CS', 'KETERANGAN CS'], ['KET CS']),
-    ket: findColumnIndex(headers, ['KET', 'KELENGKAPAN'], ['KELENGKAPAN'])
-  };
-}
-
-function formatCellValue(raw) {
-  if (raw === undefined || raw === null) return '';
-  if (raw instanceof Date) {
-    return Utilities.formatDate(raw, Session.getScriptTimeZone(), 'dd/MM/yyyy');
-  }
-  return String(raw).trim();
-}
-
-function isDateDividerRow(noNota, nama, status) {
-  if (noNota && status && noNota === status) return true;
-  if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(noNota) && (!nama || nama === noNota)) return true;
-  return false;
-}
-
-function readSheetRecords(sheet) {
-  const values = sheet.getDataRange().getValues();
-  if (values.length <= 1) return [];
-
-  const headerRowIdx = findHeaderRowIndex(values);
-  const headers = values[headerRowIdx].map(normalizeHeader);
-  const col = buildColumnMap(headers);
-  const val = (row, idx) => (idx >= 0 ? formatCellValue(row[idx]) : '');
-
-  const records = [];
-  for (let r = headerRowIdx + 1; r < values.length; r++) {
-    const row = values[r];
-    const status = val(row, col.status).toUpperCase();
-    const noNota = val(row, col.noNota);
-    const nama = val(row, col.nama);
-
-    if (!noNota && !nama) continue;
-    if (isDateDividerRow(noNota, nama, status)) continue;
-
-    records.push({
-      status: status || 'PROSES',
-      noNota,
-      nama,
-      whatsapp: val(row, col.whatsapp),
-      unit: (val(row, col.unit) || 'PHONE').toUpperCase(),
-      seri: val(row, col.seri),
-      tanggalMasuk: val(row, col.tanggalMasuk),
-      jamMasuk: '',
-      tanggalKeluar: val(row, col.tanggalKeluar),
-      csMasuk: val(row, col.csMasuk),
-      csKeluar: val(row, col.csKeluar),
-      teknisi: val(row, col.teknisi),
-      keluhan: val(row, col.keluhan),
-      kerusakan: val(row, col.kerusakan),
-      perbaikan: val(row, col.perbaikan),
-      sparepart: val(row, col.sparepart),
-      hasilQc: val(row, col.hasilQc),
-      harga: val(row, col.harga),
-      estimasiHarga: val(row, col.harga),
-      ketTeknisi: val(row, col.ketTeknisi),
-      ketCs: val(row, col.ketCs),
-      ket: val(row, col.ket),
-      logMoving: '',
-      statusKonfirmasi: 'Belum Dikonfirmasi'
-    });
-  }
-  return records.reverse();
-}
-
-function doGet(e) {
-  try {
-    const params = (e && e.parameter) ? e.parameter : {};
-    const ss = getTargetSpreadsheet(params.spreadsheetId);
-    const sheetNames = ss.getSheets().map((s) => s.getName());
-    const sheet = getOrCreateSheet(ss, params.sheetName);
-
-    if ((params.action || 'getData') === 'getData') {
-      return jsonResponse({
-        status: 'success',
-        spreadsheetTitle: ss.getName(),
-        sheets: sheetNames,
-        activeSheet: sheet.getName(),
-        data: readSheetRecords(sheet)
-      });
-    }
-    return jsonResponse({ status: 'success', message: 'Assalam Servis API aktif.' });
-  } catch (err) {
-    return jsonResponse({ status: 'error', message: err.message });
-  }
-}
-
-function setCellByMap(sheet, rowIndex, colIndex0Based, fallbackColIndex1Based, value) {
-  const targetCol = colIndex0Based >= 0 ? colIndex0Based + 1 : fallbackColIndex1Based;
-  if (targetCol > 0) sheet.getRange(rowIndex, targetCol).setValue(value);
-}
-
-function doPost(e) {
-  try {
-    const body = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : '{}');
-    const action = body.action || '';
-    const ss = getTargetSpreadsheet(body.spreadsheetId);
-    const sheet = getOrCreateSheet(ss, body.sheetName);
-
-    if (action === 'createNota') {
-      const d = body.data || {};
-      if (sheet.getLastRow() === 0) sheet.appendRow(EXPECTED_HEADERS);
-      sheet.appendRow([
-        d.status || 'PROSES', d.noNota || '', d.nama || '', d.whatsapp || '',
-        d.unit || 'PHONE', d.seri || '', d.tanggalMasuk || '', '',
-        d.csMasuk || '', '', d.teknisi || '', d.keluhan || '',
-        d.estimasiHarga || '', '', '', '', '',
-        d.catatanTeknisi || '', d.pembayaranInfo || '', d.ket || ''
-      ]);
-      return jsonResponse({ status: 'success', message: 'Nota berhasil ditambahkan.' });
-    }
-
-    const values = sheet.getDataRange().getValues();
-    const headerRowIdx = findHeaderRowIndex(values);
-    const headers = values.length > headerRowIdx ? values[headerRowIdx].map(normalizeHeader) : [];
-    const col = buildColumnMap(headers);
-    const notaColIdx = col.noNota >= 0 ? col.noNota : 1;
-
-    let rowIndex = -1;
-    const target = String(body.noNota || '').trim().toUpperCase();
-    for (let i = headerRowIdx + 1; i < values.length; i++) {
-      if (String(values[i][notaColIdx] || '').trim().toUpperCase() === target) {
-        rowIndex = i + 1;
-        break;
-      }
-    }
-
-    if (rowIndex === -1) return jsonResponse({ status: 'error', message: 'No. Nota tidak ditemukan.' });
-
-    const d = body.data || {};
-    if (action === 'updateMoving') {
-      if (d.status !== undefined) setCellByMap(sheet, rowIndex, col.status, 1, d.status);
-      if (d.teknisi !== undefined) setCellByMap(sheet, rowIndex, col.teknisi, 11, d.teknisi);
-      if (d.kerusakan !== undefined) setCellByMap(sheet, rowIndex, col.kerusakan, 14, d.kerusakan);
-      if (d.perbaikan !== undefined) setCellByMap(sheet, rowIndex, col.perbaikan, 15, d.perbaikan);
-      if (d.sparepart !== undefined) setCellByMap(sheet, rowIndex, col.sparepart, 16, d.sparepart);
-      if (d.hasilQc !== undefined) setCellByMap(sheet, rowIndex, col.hasilQc, 17, d.hasilQc);
-      if (d.ketTeknisi !== undefined) setCellByMap(sheet, rowIndex, col.ketTeknisi, 18, d.ketTeknisi);
-      return jsonResponse({ status: 'success', message: 'Update teknisi & moving berhasil.' });
-    }
-
-    if (action === 'updateKasir') {
-      if (d.status !== undefined) setCellByMap(sheet, rowIndex, col.status, 1, d.status);
-      if (d.tanggalKeluar !== undefined) setCellByMap(sheet, rowIndex, col.tanggalKeluar, 8, d.tanggalKeluar);
-      if (d.csKeluar !== undefined) setCellByMap(sheet, rowIndex, col.csKeluar, 10, d.csKeluar);
-      if (d.hargaFinal !== undefined) setCellByMap(sheet, rowIndex, col.harga, 13, d.hargaFinal);
-      if (d.ketCs !== undefined) setCellByMap(sheet, rowIndex, col.ketCs, 19, d.ketCs);
-      return jsonResponse({ status: 'success', message: 'Update kasir berhasil.' });
-    }
-
-    return jsonResponse({ status: 'error', message: 'Action tidak dikenali: ' + action });
-  } catch (err) {
-    return jsonResponse({ status: 'error', message: err.message });
-  }
-}
