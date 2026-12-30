@@ -2350,8 +2350,8 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_SPREADSHEET_ID = 1qrE9uhPpU0uxK1Wk7Uw0ws_THEKTPr-OSLPtj4c2bz0;
-    const DEFAULT_APPS_SCRIPT_URL = https://script.google.com/macros/s/AKfycbwbz2RatBWNYIO-vJxbxN-PL9W1DojQdtn8yND0a2lJMMuVK38siFlSKFoavcQbAv4D/exec;
+    const DEFAULT_SPREADSHEET_ID = '1qrE9uhPpU0uxK1Wk7Uw0ws_THEKTPr-OSLPtj4c2bz0';
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti/exec';
 
     const DEFAULT_TECH_LIST = [
       'BELUM ASSIGN',
@@ -2391,8 +2391,8 @@
     ];
 
     let state = {
-      spreadsheetId: localStorage.getItem('assalam_sheet_id') || AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti,
-      scriptUrl: (localStorage.getItem('assalam_script_url') || ).trim() || https://script.google.com/macros/s/AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti/exec,
+      spreadsheetId: (localStorage.getItem('assalam_sheet_id') || '').trim() || DEFAULT_SPREADSHEET_ID,
+      scriptUrl: (localStorage.getItem('assalam_script_url') || '').trim() || DEFAULT_APPS_SCRIPT_URL,
       showOmset: localStorage.getItem('assalam_show_omset') === 'true',
       sheets: ['OKTOBER', 'NOVEMBER', 'DESEMBER'],
       activeSheet: 'DESEMBER',
@@ -2635,8 +2635,8 @@
     }
 
     function saveSpreadsheetConfig() {
-      const extractedId = extractSpreadsheetId(document.getElementById('cfgSheetUrl').value);
-      const scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+      const extractedId = extractSpreadsheetId(document.getElementById('cfgSheetUrl').value) || DEFAULT_SPREADSHEET_ID;
+      const scriptUrl = document.getElementById('cfgScriptUrl').value.trim() || DEFAULT_APPS_SCRIPT_URL;
       if (!extractedId) return showToast('Link Spreadsheet tidak valid!');
 
       state.spreadsheetId = extractedId;
@@ -2659,6 +2659,25 @@
       return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     }
 
+    async function postToAppsScript(payload) {
+      const res = await fetch(state.scriptUrl, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rawText = await res.text();
+      let json;
+      try {
+        json = JSON.parse(rawText);
+      } catch {
+        throw new Error('Respons bukan JSON (cek akses Web App harus Anyone)');
+      }
+      if (json.status !== 'success') {
+        throw new Error(json.message || 'Gagal menyimpan ke Google Sheets');
+      }
+      return json;
+    }
+
     async function syncData() {
       const requestedSheet = state.activeSheet;
       const connSheetName = document.getElementById('connSheetName');
@@ -2675,18 +2694,18 @@
       try {
         connSheetName.textContent = 'Menyinkronkan...';
         const url = `${state.scriptUrl}?action=getData&spreadsheetId=${encodeURIComponent(state.spreadsheetId)}&sheetName=${encodeURIComponent(requestedSheet)}&t=${Date.now()}`;
-        const res = await fetch(state.scriptUrl, {
-  method: 'POST',
-  body: JSON.stringify({
-    action: 'createNota',
-    spreadsheetId: state.spreadsheetId,
-    sheetName: state.activeSheet,
-    data: newRecord
-  })
-});
-if (!res.ok) throw new Error(`HTTP ${res.status}`);
-const json = await res.json();
-if (json.status !== 'success') throw new Error(json.message || 'Gagal simpan'); 
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const rawText = await res.text();
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch {
+          throw new Error('Respons bukan JSON (cek akses Web App harus Anyone)');
+        }
+
+        if (json.status === 'success') {
           state.sheets = json.sheets || state.sheets;
           state.activeSheet = json.activeSheet || requestedSheet;
           state.records = json.data || [];
@@ -2695,7 +2714,7 @@ if (json.status !== 'success') throw new Error(json.message || 'Gagal simpan');
           renderAllViews();
           suggestNextNotaNumber();
           showToast('Data berhasil disinkronkan dari Google Sheets!');
-         else {
+        } else {
           throw new Error(json.message || 'Gagal mengambil data');
         }
       } catch (err) {
@@ -3061,9 +3080,11 @@ if (json.status !== 'success') throw new Error(json.message || 'Gagal simpan');
 
         if (state.scriptUrl) {
           try {
-            await fetch(state.scriptUrl, {
-              method: 'POST',
-              body: JSON.stringify({ action: 'createNota', spreadsheetId: state.spreadsheetId, sheetName: state.activeSheet, data: newRecord })
+            await postToAppsScript({
+              action: 'createNota',
+              spreadsheetId: state.spreadsheetId,
+              sheetName: state.activeSheet,
+              data: newRecord
             });
             showToast(`Nota #${newRecord.noNota} tersimpan ke Google Sheets!`);
           } catch (err) {
@@ -3581,9 +3602,12 @@ if (json.status !== 'success') throw new Error(json.message || 'Gagal simpan');
 
       if (state.scriptUrl) {
         try {
-          await fetch(state.scriptUrl, {
-            method: 'POST',
-            body: JSON.stringify({ action: 'updateMoving', spreadsheetId: state.spreadsheetId, sheetName: state.activeSheet, noNota, data: payload })
+          await postToAppsScript({
+            action: 'updateMoving',
+            spreadsheetId: state.spreadsheetId,
+            sheetName: state.activeSheet,
+            noNota,
+            data: payload
           });
           showToast(`Nota #${noNota} berhasil diupdate & disinkronkan!`);
         } catch (err) {
@@ -3657,9 +3681,12 @@ if (json.status !== 'success') throw new Error(json.message || 'Gagal simpan');
 
       if (state.scriptUrl) {
         try {
-          await fetch(state.scriptUrl, {
-            method: 'POST',
-            body: JSON.stringify({ action: 'updateKasir', spreadsheetId: state.spreadsheetId, sheetName: state.activeSheet, noNota, data: payload })
+          await postToAppsScript({
+            action: 'updateKasir',
+            spreadsheetId: state.spreadsheetId,
+            sheetName: state.activeSheet,
+            noNota,
+            data: payload
           });
           showToast(`Kasir Nota #${noNota} tersimpan ke Google Sheets!`);
         } catch (err) {
