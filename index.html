@@ -1407,6 +1407,7 @@
             <div id="printableNota" class="official-nota-sheet">
               <div class="nota-kop">
                 <div class="kop-left">
+                  <img src="logo Service HP Assalam.png" alt="Logo" style="width:48px;height:48px;object-fit:contain;" />
                   <div>
                     <h2>ASSALAM SERVIS</h2>
                     <p>Jl. Veteran, No. 84, Umbulharjo, Yogyakarta</p>
@@ -1582,7 +1583,7 @@
         </div>
       </section>
 
-      <!-- HALAMAN 5: CEK NOTA -->
+      <!-- HALAMAN 5: CEK NOTA (TAMPILAN LEMBAR NOTA UTUH SEPERTI SEMULA) -->
       <section id="page-ceknota" class="page-view">
         <div class="cek-nota-container">
           <div class="card cek-nota-search-card">
@@ -1611,12 +1612,15 @@
                 <span>Cetak / Simpan PDF Nota</span>
               </button>
             </div>
+
             <div id="cekPrintableNota" class="official-nota-sheet">
               <div class="nota-kop">
                 <div class="kop-left">
+                  <img src="logo Service HP Assalam.png" alt="Logo" style="width:48px;height:48px;object-fit:contain;" />
                   <div>
                     <h2>ASSALAM SERVIS</h2>
                     <p>Jl. Veteran, No. 84, Umbulharjo, Yogyakarta</p>
+                    <p><strong>WA: 0877-3932-0384 / 0858-6424-5922</strong></p>
                   </div>
                 </div>
                 <div class="kop-right">
@@ -1624,12 +1628,13 @@
                   <div class="nota-number-display" id="ckNoNota">-</div>
                 </div>
               </div>
+
               <table class="nota-meta-table">
                 <tr>
                   <td width="16%">Nama</td>
                   <td width="34%">: <strong id="ckNama">-</strong></td>
                   <td width="20%">Tanggal Masuk</td>
-                  <td width="30%">: <span id="ckTglMasuk">-</span></td>
+                  <td width="30%">: <span id="ckTglMasuk">-</span> &nbsp; Jam: <span id="ckJamMasuk">-</span></td>
                 </tr>
                 <tr>
                   <td>No. HP</td>
@@ -1638,24 +1643,77 @@
                   <td>: <strong id="ckStatus">-</strong></td>
                 </tr>
                 <tr>
+                  <td>Alamat</td>
+                  <td>: <span id="ckAlamat">-</span></td>
+                  <td>Proses / Kat.</td>
+                  <td>: <strong id="ckProsesKategori">-</strong></td>
+                </tr>
+                <tr>
                   <td>Merk / Tipe</td>
                   <td colspan="3">: <strong id="ckUnitSeri">-</strong></td>
                 </tr>
               </table>
-              <table class="nota-box-table mt-1">
+
+              <div class="nota-section-bar">KELENGKAPAN PERANGKAT MASUK</div>
+              <div class="nota-kelengkapan-grid">
+                <div>
+                  <p><strong>Item Terlampir:</strong> <span id="ckKelengkapan">-</span></p>
+                  <p><strong>Note Tombol:</strong> <span id="ckTombol">-</span></p>
+                </div>
+                <div class="security-box">
+                  <div><strong>PIN:</strong> <span id="ckPin">-</span></div>
+                  <div><strong>POLA:</strong> <span id="ckPola">-</span></div>
+                </div>
+              </div>
+
+              <div class="nota-section-bar">DIAGNOSA KONDISI FISIK &amp; KERUSAKAN</div>
+              <div class="nota-diagnosa-meta">
+                <span>Keadaan Masuk: <strong id="ckKeadaan">-</strong></span>
+                <span>Kondisi Fisik: <strong id="ckFisik">-</strong></span>
+              </div>
+              <table class="nota-box-table">
                 <tr>
-                  <td width="26%" class="bg-soft"><strong>Keluhan</strong></td>
+                  <td width="26%" class="bg-soft"><strong>Keluhan Pelanggan</strong></td>
                   <td id="ckKeluhan">-</td>
                 </tr>
                 <tr>
                   <td class="bg-soft"><strong>Diagnosa &amp; Tindakan</strong></td>
                   <td id="ckSolusiAwal">-</td>
                 </tr>
-                <tr>
-                  <td class="bg-soft"><strong>Biaya</strong></td>
-                  <td id="ckTotalBiaya">Rp 0</td>
-                </tr>
               </table>
+
+              <div class="nota-section-bar">RINCIAN BIAYA &amp; GARANSI RESMI SERVIS</div>
+              <div class="nota-billing-grid">
+                <table class="nota-items-table">
+                  <thead>
+                    <tr>
+                      <th>DESKRIPSI SERVIS</th>
+                      <th>BIAYA</th>
+                      <th>MASA GARANSI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td id="ckDeskripsi">-</td>
+                      <td id="ckBiaya">Rp 0</td>
+                      <td id="ckGaransi">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="nota-totals-box">
+                  <div><span>TOTAL BIAYA :</span> <strong id="ckTotalBiaya">Rp 0</strong></div>
+                  <div><span>UANG MUKA / DP :</span> <strong id="ckDp">Rp 0</strong></div>
+                  <div><span>SISA PELUNASAN :</span> <strong id="ckSisa">Rp 0</strong></div>
+                  <div class="mt-1"><span>Metode Bayar :</span> <strong id="ckMetode">-</strong></div>
+                </div>
+              </div>
+
+              <div class="nota-signatures">
+                <div><span>CS Penerimaan</span><div class="sig-space" id="ckCsSign"></div></div>
+                <div><span>Teknisi</span><div class="sig-space" id="ckTeknisiSign"></div></div>
+                <div><span>CS Penyerahan</span><div class="sig-space" id="ckCsKeluarSign"></div></div>
+                <div><span>Pelanggan</span><div class="sig-space" id="ckPelangganSign"></div></div>
+              </div>
             </div>
 
             <div id="cekNotaQcCard" class="card mt-2 hidden" style="border-left:4px solid var(--emerald);">
@@ -2697,16 +2755,47 @@
     }
 
     function populateCekNotaSheet(r) {
+      const ket = String(r.ket || '');
+      const pinMatch = ket.match(/PIN:\s*([^|]+)/i);
+      const polaMatch = ket.match(/Pola:\s*([^|]+)/i);
+      const keadaan = /Mati/i.test(ket) ? 'Mati' : 'Nyala';
+      const biayaNum = Number(String(r.harga || r.estimasiHarga || 0).replace(/\D/g, '')) || 0;
+      const dpNum = Number(String(r.dp || 0).replace(/\D/g, '')) || 0;
+
       document.getElementById('cekNotaStatusLabel').textContent = `DETAIL NOTA #${r.noNota} — ${r.status}`;
-      document.getElementById('ckNoNota').textContent = r.noNota;
-      document.getElementById('ckNama').textContent = r.nama;
-      document.getElementById('ckTglMasuk').textContent = r.tanggalMasuk;
-      document.getElementById('ckWhatsapp').textContent = r.whatsapp;
-      document.getElementById('ckStatus').textContent = r.status;
-      document.getElementById('ckUnitSeri').textContent = `${r.unit} — ${r.seri}`;
-      document.getElementById('ckKeluhan').textContent = r.keluhan;
+      document.getElementById('ckNoNota').textContent = r.noNota || '-';
+      document.getElementById('ckNama').textContent = r.nama || '-';
+      document.getElementById('ckTglMasuk').textContent = r.tanggalMasuk || '-';
+      document.getElementById('ckJamMasuk').textContent = r.jamMasuk || '-';
+      document.getElementById('ckWhatsapp').textContent = r.whatsapp || '-';
+      document.getElementById('ckStatus').textContent = r.status || '-';
+      document.getElementById('ckAlamat').textContent = r.ketCs || '-';
+      document.getElementById('ckProsesKategori').textContent = r.status === 'KOMPLAIN' ? 'KOMPLAIN' : 'SERVIS';
+      document.getElementById('ckUnitSeri').textContent = `${r.unit || 'PHONE'} — ${r.seri || '-'}`;
+
+      document.getElementById('ckKelengkapan').textContent = r.kelengkapan || 'Unit Saja';
+      document.getElementById('ckTombol').textContent = r.tombol || 'Normal';
+      document.getElementById('ckPin').textContent = pinMatch ? pinMatch[1].trim() : '-';
+      document.getElementById('ckPola').textContent = polaMatch ? polaMatch[1].trim() : '-';
+
+      document.getElementById('ckKeadaan').textContent = keadaan;
+      document.getElementById('ckFisik').textContent = ket ? ket.split('|').slice(0, 2).join(' | ').trim() : '-';
+      document.getElementById('ckKeluhan').textContent = r.keluhan || '-';
       document.getElementById('ckSolusiAwal').textContent = [r.kerusakan, r.perbaikan].filter(Boolean).join(' • ') || '-';
-      document.getElementById('ckTotalBiaya').textContent = formatRupiah(Number(String(r.harga || 0).replace(/\D/g, '')));
+
+      document.getElementById('ckDeskripsi').textContent = r.perbaikan || r.kerusakan || r.keluhan || '-';
+      document.getElementById('ckBiaya').textContent = formatRupiah(biayaNum);
+      document.getElementById('ckGaransi').textContent = r.garansi || '-';
+      document.getElementById('ckTotalBiaya').textContent = formatRupiah(biayaNum);
+      document.getElementById('ckDp').textContent = formatRupiah(dpNum);
+      document.getElementById('ckSisa').textContent = formatRupiah(Math.max(0, biayaNum - dpNum));
+      document.getElementById('ckMetode').textContent = r.metodeBayar || '-';
+
+      document.getElementById('ckCsSign').textContent = r.csMasuk || '';
+      document.getElementById('ckTeknisiSign').textContent = r.teknisi || '';
+      document.getElementById('ckCsKeluarSign').textContent = r.csKeluar || '';
+      document.getElementById('ckPelangganSign').textContent = r.nama || '';
+
       const qcCard = document.getElementById('cekNotaQcCard');
       const matchedQc = state.qcRecords.find((q) => q.noNota === r.noNota);
       if (matchedQc) {
