@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Assalam Servis — Sistem Operasional & Nota Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,113 @@
       --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
       --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
     }
+/* ===== RESPONSIF HP (MOBILE) ===== */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
 
+  /* Tampilkan bar atas mobile & sembunyikan sidebar ke luar layar */
+  .mobile-topbar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 12px 16px;
+    background: #06281e;
+    color: #fff;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 260px;
+    z-index: 50;
+    transition: left 0.25s ease;
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 45;
+  }
+
+  .sidebar-backdrop.show {
+    display: block;
+  }
+
+  /* Area konten utama */
+  .main-content {
+    margin-left: 0 !important;
+    padding: 14px !important;
+    width: 100% !important;
+  }
+
+  /* Header Dashboard + Filter Bulan & Tanggal */
+  #dashMonthFilter,
+  #dashDateFrom,
+  #dashDateTo {
+    width: 100%;
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  /* Kartu Analisis HP/Laptop & KPI menjadi 1 kolom */
+  .analysis-grid,
+  .kpi-grid,
+  .form-grid,
+  .nota-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Tabel bisa digeser kanan-kiri tanpa memotong layar */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 680px;
+    font-size: 13px;
+  }
+
+  /* Preview Nota agar pas di lebar layar HP */
+  #printableNota,
+  #cekPrintableNota {
+    width: 100% !important;
+    padding: 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* Modal lebih lega & bisa di-scroll */
+  .modal-card {
+    width: calc(100% - 24px) !important;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 12px;
+  }
+
+  /* Cegah auto-zoom di iOS/Android saat klik input */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+    
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -842,7 +948,7 @@
     </button>
   </header>
 
-  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
 
   <div class="app-shell">
     <aside id="sidebar" class="sidebar">
@@ -2042,13 +2148,16 @@
       if (target === 'admin-code') loadCurrentAppCode();
     }
 
-    function toggleAdminSubmenu() {
-      const submenu = document.getElementById('adminSubmenu');
-      const chevron = document.getElementById('adminChevronIcon');
-      if (!submenu) return;
-      const isHidden = submenu.classList.contains('hidden');
-      submenu.classList.toggle('hidden', !isHidden);
-      if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    function toggleMobileSidebar(forceState) {
+  const sidebar = document.querySelector('.sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (!sidebar || !backdrop) return;
+  const shouldOpen = typeof forceState === 'boolean'
+    ? forceState
+    : !sidebar.classList.contains('open');
+  sidebar.classList.toggle('open', shouldOpen);
+  backdrop.classList.toggle('show', shouldOpen);
+}
     }
 
     function openAdminPage(pageKey) {
