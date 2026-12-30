@@ -2392,7 +2392,7 @@
 
     let state = {
       spreadsheetId: localStorage.getItem('assalam_script_url') || AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti,
-      scriptUrl: (localStorage.getItem('assalam_script_url') || '').trim() || https://script.google.com/macros/s/AKfycbxexJi7Ia0YGlgk_5zQ4abCVeLC8zqtiw-M5RxV6H-me8k0UgMQ8nPNe0xYqA_u_2ti/exec,
+      scriptUrl: (localStorage.getItem('assalam_script_url') || '').trim() || DEFAULT_APPS_SCRIPT_URL,
       showOmset: localStorage.getItem('assalam_show_omset') === 'true',
       sheets: ['OKTOBER', 'NOVEMBER', 'DESEMBER'],
       activeSheet: 'DESEMBER',
@@ -2675,18 +2675,18 @@
       try {
         connSheetName.textContent = 'Menyinkronkan...';
         const url = `${state.scriptUrl}?action=getData&spreadsheetId=${encodeURIComponent(state.spreadsheetId)}&sheetName=${encodeURIComponent(requestedSheet)}&t=${Date.now()}`;
-        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const rawText = await res.text();
-        let json;
-        try {
-          json = JSON.parse(rawText);
-        } catch {
-          throw new Error('Respons bukan JSON (cek akses Web App harus Anyone)');
-        }
-
-        if (json.status === 'success') {
+        const res = await fetch(state.scriptUrl, {
+  method: 'POST',
+  body: JSON.stringify({
+    action: 'createNota',
+    spreadsheetId: state.spreadsheetId,
+    sheetName: state.activeSheet,
+    data: newRecord
+  })
+});
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const json = await res.json();
+if (json.status !== 'success') throw new Error(json.message || 'Gagal simpan'); 
           state.sheets = json.sheets || state.sheets;
           state.activeSheet = json.activeSheet || requestedSheet;
           state.records = json.data || [];
@@ -2695,7 +2695,7 @@
           renderAllViews();
           suggestNextNotaNumber();
           showToast('Data berhasil disinkronkan dari Google Sheets!');
-        } else {
+         else {
           throw new Error(json.message || 'Gagal mengambil data');
         }
       } catch (err) {
